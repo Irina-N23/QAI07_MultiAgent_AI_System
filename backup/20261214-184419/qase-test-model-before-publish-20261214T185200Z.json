@@ -1,0 +1,4269 @@
+{
+ "schema_version": "1.0",
+ "artifact_type": "qase-test-model",
+ "run_id": "20261214-184419",
+ "source": {
+  "confluencePageId": "688129",
+  "title": "AUTH-001 | Требования к модулю авторизации пользователей",
+  "url": "https://qai07.atlassian.net/wiki/spaces/~712020a5cc6354c1ff45f880bf0d4eada53d9a/pages/688129/AUTH-001",
+  "reviewedRequirementArtifact": "artifacts/20261214-184419/req-review.json"
+ },
+ "generated_at": "2026-12-14T18:44:19Z",
+ "target": {
+  "project_code": "QAI07",
+  "project_title": "QAI07"
+ },
+ "summary": {
+  "total_test_cases": 79,
+  "total_suites": 11,
+  "total_requirements_ready": 91,
+  "covered_requirements": [
+   "AC-01",
+   "AC-02",
+   "AC-03",
+   "AC-04",
+   "AC-05",
+   "AC-06",
+   "AC-07",
+   "AC-08",
+   "BR-01",
+   "BR-02",
+   "BR-03",
+   "BR-04",
+   "BR-05",
+   "BR-06",
+   "BR-08",
+   "BR-09",
+   "BR-10",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-10",
+   "FR-11",
+   "FR-12",
+   "FR-13",
+   "FR-14",
+   "FR-15",
+   "FR-16",
+   "FR-17",
+   "FR-18",
+   "FR-19",
+   "FR-20",
+   "FR-21",
+   "FR-22",
+   "FR-23",
+   "FR-25",
+   "FR-26",
+   "FR-27",
+   "FR-30",
+   "FR-31",
+   "FR-32",
+   "FR-33",
+   "FR-40",
+   "FR-41",
+   "FR-42",
+   "FR-43",
+   "FR-44",
+   "FR-45",
+   "FR-50",
+   "FR-51",
+   "FR-52",
+   "FR-53",
+   "FR-55",
+   "FR-60",
+   "FR-61",
+   "FR-62",
+   "FR-63",
+   "FR-64",
+   "NFR-A01",
+   "NFR-A02",
+   "NFR-A03",
+   "NFR-C01",
+   "NFR-C02",
+   "NFR-C03",
+   "NFR-C04",
+   "NFR-P01",
+   "NFR-P02",
+   "NFR-P03",
+   "NFR-P04",
+   "NFR-S02",
+   "NFR-S03",
+   "NFR-S04",
+   "NFR-S05",
+   "NFR-S06",
+   "NFR-S08",
+   "NFR-S09",
+   "UC-01",
+   "UC-02",
+   "UC-03",
+   "UC-04",
+   "UC-05",
+   "UC-06",
+   "UC-07",
+   "UC-08",
+   "UC-09",
+   "UC-10",
+   "UC-11",
+   "UC-12"
+  ],
+  "excluded_requirements": [
+   {
+    "requirement_id": "FR-34",
+    "readiness": "needs_clarification",
+    "reason": "Требование ожидает уточнения параметров/регламента (см. req-review.open_questions)",
+    "issue_refs": [
+     "A-04",
+     "G-05",
+     "R-10",
+     "Q-14",
+     "Q-27"
+    ]
+   },
+   {
+    "requirement_id": "FR-54",
+    "readiness": "needs_clarification",
+    "reason": "Требование ожидает уточнения параметров/регламента (см. req-review.open_questions)",
+    "issue_refs": [
+     "A-11",
+     "G-11",
+     "Q-21"
+    ]
+   },
+   {
+    "requirement_id": "FR-65",
+    "readiness": "needs_clarification",
+    "reason": "Требование ожидает уточнения параметров/регламента (см. req-review.open_questions)",
+    "issue_refs": [
+     "A-12",
+     "G-12",
+     "Q-22"
+    ]
+   },
+   {
+    "requirement_id": "NFR-A04",
+    "readiness": "needs_clarification",
+    "reason": "Требование ожидает уточнения параметров/регламента (см. req-review.open_questions)",
+    "issue_refs": [
+     "A-02",
+     "Q-12"
+    ]
+   },
+   {
+    "requirement_id": "NFR-V02",
+    "readiness": "needs_clarification",
+    "reason": "Требование ожидает уточнения параметров/регламента (см. req-review.open_questions)",
+    "issue_refs": [
+     "A-09",
+     "G-06",
+     "R-08",
+     "Q-19"
+    ]
+   },
+   {
+    "requirement_id": "NFR-V03",
+    "readiness": "needs_clarification",
+    "reason": "Требование ожидает уточнения параметров/регламента (см. req-review.open_questions)",
+    "issue_refs": [
+     "A-10",
+     "G-01",
+     "G-07",
+     "R-08",
+     "Q-20"
+    ]
+   },
+   {
+    "requirement_id": "BR-07",
+    "readiness": "needs_clarification",
+    "reason": "Требование ожидает уточнения параметров/регламента (см. req-review.open_questions)",
+    "issue_refs": [
+     "A-05",
+     "Q-15"
+    ]
+   }
+  ],
+  "coverage_gaps": [
+   {
+    "requirement_id": "AC-02",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-10"
+    ]
+   },
+   {
+    "requirement_id": "AC-03",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-21"
+    ]
+   },
+   {
+    "requirement_id": "AC-07",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-49"
+    ]
+   },
+   {
+    "requirement_id": "AC-08",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-58"
+    ]
+   },
+   {
+    "requirement_id": "BR-01",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-15",
+     "TC-16"
+    ]
+   },
+   {
+    "requirement_id": "BR-02",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-17"
+    ]
+   },
+   {
+    "requirement_id": "BR-03",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-20",
+     "TC-21"
+    ]
+   },
+   {
+    "requirement_id": "BR-04",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-03",
+     "TC-08"
+    ]
+   },
+   {
+    "requirement_id": "BR-05",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-68"
+    ]
+   },
+   {
+    "requirement_id": "BR-10",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-47"
+    ]
+   },
+   {
+    "requirement_id": "FR-03",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-02"
+    ]
+   },
+   {
+    "requirement_id": "FR-05",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-04"
+    ]
+   },
+   {
+    "requirement_id": "FR-16",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-20",
+     "TC-21"
+    ]
+   },
+   {
+    "requirement_id": "FR-17",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-10",
+     "TC-11"
+    ]
+   },
+   {
+    "requirement_id": "FR-19",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-14"
+    ]
+   },
+   {
+    "requirement_id": "FR-23",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-31",
+     "TC-32",
+     "TC-33"
+    ]
+   },
+   {
+    "requirement_id": "FR-26",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-35"
+    ]
+   },
+   {
+    "requirement_id": "FR-42",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-17"
+    ]
+   },
+   {
+    "requirement_id": "FR-43",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-18"
+    ]
+   },
+   {
+    "requirement_id": "FR-44",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-19"
+    ]
+   },
+   {
+    "requirement_id": "FR-50",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-49",
+     "TC-50"
+    ]
+   },
+   {
+    "requirement_id": "FR-51",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-49"
+    ]
+   },
+   {
+    "requirement_id": "FR-63",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-58"
+    ]
+   },
+   {
+    "requirement_id": "NFR-P01",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-69"
+    ]
+   },
+   {
+    "requirement_id": "NFR-P02",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-70"
+    ]
+   },
+   {
+    "requirement_id": "NFR-P03",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-71"
+    ]
+   },
+   {
+    "requirement_id": "NFR-P04",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-62"
+    ]
+   },
+   {
+    "requirement_id": "NFR-S02",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-64"
+    ]
+   },
+   {
+    "requirement_id": "NFR-S03",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-36"
+    ]
+   },
+   {
+    "requirement_id": "NFR-S08",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-67"
+    ]
+   },
+   {
+    "requirement_id": "UC-12",
+    "reason": "positive_not_applicable",
+    "detail": "Требование задаёт запрет/негативное поведение (отказ, отсутствие секретов, ограничение); позитивный сценарий вне требования не создавался.",
+    "covered_by": [
+     "TC-49"
+    ]
+   },
+   {
+    "requirement_id": "FR-62",
+    "reason": "boundary_not_reproducible",
+    "detail": "Граница срока хранения (ровно 1 год) проверяется конфигурацией retention и выборочным контролем архива; отдельный граничный сценарий требует ожидания года либо манипуляции временем архива — покрыто позитивной проверкой TC-57.",
+    "covered_by": [
+     "TC-57"
+    ]
+   },
+   {
+    "requirement_id": "NFR-A01",
+    "reason": "boundary_not_reproducible",
+    "detail": "Граница 99.9% доступности достигается только за полный расчётный месяц; граничный сценарий не воспроизводится в рамках тестового прогона — покрыто измерением в TC-74.",
+    "covered_by": [
+     "TC-74"
+    ]
+   },
+   {
+    "requirement_id": "NFR-A02",
+    "reason": "boundary_not_reproducible",
+    "detail": "Границы RTO 1 ч и RPO 5 мин проверяются учебным восстановлением; искусственная задержка репликации вне требований не создавалась — покрыто TC-72.",
+    "covered_by": [
+     "TC-72"
+    ]
+   }
+  ],
+  "types": {
+   "positive": 39,
+   "negative": 25,
+   "boundary": 15
+  },
+  "positive_covered": 60,
+  "uncovered_after_design": [],
+  "unused_refs": {}
+ },
+ "suites": [
+  {
+   "suite_id": "S1",
+   "title": "Регистрация и активация",
+   "scope": "FR-01…FR-07, UC-01, UC-02, BR-04",
+   "test_case_refs": [
+    "TC-01",
+    "TC-02",
+    "TC-03",
+    "TC-04",
+    "TC-05",
+    "TC-06",
+    "TC-07",
+    "TC-08"
+   ]
+  },
+  {
+   "suite_id": "S2",
+   "title": "Аутентификация и MFA",
+   "scope": "FR-10…FR-19, BR-01…BR-03, UC-03, UC-04, UC-08, AC-01…AC-04",
+   "test_case_refs": [
+    "TC-09",
+    "TC-10",
+    "TC-11",
+    "TC-12",
+    "TC-13",
+    "TC-14",
+    "TC-15",
+    "TC-16",
+    "TC-17",
+    "TC-18",
+    "TC-19",
+    "TC-20",
+    "TC-21",
+    "TC-22",
+    "TC-23",
+    "TC-24",
+    "TC-25",
+    "TC-26",
+    "TC-79",
+    "TC-27"
+   ]
+  },
+  {
+   "suite_id": "S3",
+   "title": "Сессии, токены и браузерная безопасность",
+   "scope": "FR-20…FR-27, FR-45, BR-06, NFR-S03, NFR-S04, NFR-S09, AC-05",
+   "test_case_refs": [
+    "TC-28",
+    "TC-29",
+    "TC-30",
+    "TC-78",
+    "TC-31",
+    "TC-32",
+    "TC-33",
+    "TC-34",
+    "TC-35",
+    "TC-36",
+    "TC-37",
+    "TC-38"
+   ]
+  },
+  {
+   "suite_id": "S4",
+   "title": "Восстановление доступа",
+   "scope": "FR-30…FR-33, UC-06, AC-06",
+   "test_case_refs": [
+    "TC-39",
+    "TC-40",
+    "TC-41",
+    "TC-42"
+   ]
+  },
+  {
+   "suite_id": "S5",
+   "title": "Профиль и учётные данные",
+   "scope": "FR-40…FR-44, BR-08…BR-10, UC-07",
+   "test_case_refs": [
+    "TC-43",
+    "TC-44",
+    "TC-45",
+    "TC-46",
+    "TC-47",
+    "TC-48"
+   ]
+  },
+  {
+   "suite_id": "S6",
+   "title": "Авторизация и администрирование",
+   "scope": "FR-50…FR-55, UC-10…UC-12, AC-07",
+   "test_case_refs": [
+    "TC-49",
+    "TC-50",
+    "TC-51",
+    "TC-52",
+    "TC-53",
+    "TC-54"
+   ]
+  },
+  {
+   "suite_id": "S7",
+   "title": "Аудит и наблюдаемость",
+   "scope": "FR-60…FR-64, AC-08",
+   "test_case_refs": [
+    "TC-55",
+    "TC-56",
+    "TC-57",
+    "TC-58",
+    "TC-59"
+   ]
+  },
+  {
+   "suite_id": "S8",
+   "title": "SSO и интеграции",
+   "scope": "FR-15, NFR-P04, NFR-C04, UC-05",
+   "test_case_refs": [
+    "TC-60",
+    "TC-61",
+    "TC-62",
+    "TC-63"
+   ]
+  },
+  {
+   "suite_id": "S9",
+   "title": "Нефункциональные: безопасность платформы",
+   "scope": "NFR-S02, NFR-S05, NFR-S06, NFR-S08, BR-05",
+   "test_case_refs": [
+    "TC-64",
+    "TC-65",
+    "TC-66",
+    "TC-67",
+    "TC-68"
+   ]
+  },
+  {
+   "suite_id": "S10",
+   "title": "Производительность, доступность и отказоустойчивость",
+   "scope": "NFR-P01…NFR-P03, NFR-A01…NFR-A03",
+   "test_case_refs": [
+    "TC-69",
+    "TC-70",
+    "TC-71",
+    "TC-72",
+    "TC-73",
+    "TC-74"
+   ]
+  },
+  {
+   "suite_id": "S11",
+   "title": "Совместимость, локализация и доступность",
+   "scope": "NFR-C01…NFR-C03",
+   "test_case_refs": [
+    "TC-75",
+    "TC-76",
+    "TC-77"
+   ]
+  }
+ ],
+ "test_cases": [
+  {
+   "test_case_id": "TC-01",
+   "suite_id": "S1",
+   "title": "Регистрация нового email создаёт неподтверждённый аккаунт и отправляет письмо",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-01",
+    "FR-02",
+    "UC-01"
+   ],
+   "source_quote": "Система ДОЛЖНА предоставлять регистрацию по email и паролю с обязательным подтверждением email",
+   "preconditions": [
+    "Сервис аутентификации доступен, внешний email-сервис настроен",
+    "Адрес qa.auth.01@example.com отсутствует в системе"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Отправить POST /v1/auth/register с email « QA.Auth.01@Example.COM » и паролем Corr3ct#Pass"
+    },
+    {
+     "order": 2,
+     "action": "Проверить состояние аккаунта в БД"
+    },
+    {
+     "order": 3,
+     "action": "Проверить письмо в тестовом почтовом ящике"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Ответ 201, тело не содержит password_hash и токенов",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Аккаунт создан с нормализованным email qa.auth.01@example.com и статусом «не подтверждён»",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Отправлено письмо со ссылкой/кодом подтверждения",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности",
+    "Анализ переходов состояний"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-02",
+   "suite_id": "S1",
+   "title": "Регистрация на существующий email неразличима с регистрацией нового",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-03"
+   ],
+   "source_quote": "Система ДОЛЖНА отклонять регистрацию на уже существующий email без раскрытия факта существования аккаунта (нейтральный ответ)",
+   "preconditions": [
+    "Аккаунт qa.auth.01@example.com существует и подтверждён"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Зафиксировать статус, тело и время ответа POST /v1/auth/register для qa.auth.01@example.com"
+    },
+    {
+     "order": 2,
+     "action": "Выполнить тот же запрос для нового адреса qa.auth.02@example.com"
+    },
+    {
+     "order": 3,
+     "action": "Сравнить статусы, тексты и распределение времени ответа"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Статус и структура тела ответа для существующего и нового адреса идентичны",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Сообщение не содержит слов «уже существует», «занят» и иных признаков наличия аккаунта",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Статистически значимой разницы во времени ответа нет",
+     "step_order": null
+    },
+    {
+     "order": 4,
+     "expected": "Повторный аккаунт не создаётся",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности",
+    "Попарное тестирование"
+   ],
+   "priority": "critical",
+   "priority_reason": "Нейтральный ответ — контроль против перечисления аккаунтов."
+  },
+  {
+   "test_case_id": "TC-03",
+   "suite_id": "S1",
+   "title": "Границы срока жизни ссылки подтверждения email (1 ч по умолчанию, максимум 24 ч)",
+   "type": "boundary",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-04",
+    "BR-04"
+   ],
+   "source_quote": "Письмо подтверждения ДОЛЖНО содержать одноразовую ссылку/код со сроком жизни ≤ 24 ч (по умолчанию 1 ч)",
+   "preconditions": [
+    "Аккаунт в статусе «не подтверждён»",
+    "Получена ссылка подтверждения"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Использовать ссылку через 59 минут после отправки",
+     "test_data": "ссылка выпущена 59 мин назад"
+    },
+    {
+     "order": 2,
+     "action": "Использовать новую ссылку через 61 минуту",
+     "test_data": "ссылка выпущена 61 мин назад"
+    },
+    {
+     "order": 3,
+     "action": "Использовать новую ссылку через 24 часа 1 минуту",
+     "test_data": "ссылка выпущена 24 ч 01 мин назад"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Ссылка в пределах 60 минут активирует аккаунт (200)",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Ссылка старше 60 минут отклоняется с 410 и аккаунт не активируется",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Ссылка старше 24 ч отклоняется в любом случае; срок жизни не превышает 24 ч",
+     "step_order": null
+    },
+    {
+     "order": 4,
+     "expected": "Токен хранится в БД в виде хеша",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений",
+    "Анализ переходов состояний"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-04",
+   "suite_id": "S1",
+   "title": "Лимит отправки писем: 3 в час на адрес, 4-я отправка отклоняется",
+   "type": "boundary",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-05"
+   ],
+   "source_quote": "Система ДОЛЖНА ограничивать частоту отправки писем (не более 3 в час на адрес)",
+   "preconditions": [
+    "Адрес qa.auth.03@example.com существует в статусе «не подтверждён»"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Запросить повторную отправку письма 3 раза в течение 60 минут"
+    },
+    {
+     "order": 2,
+     "action": "Запросить 4-ю отправку в том же окне"
+    },
+    {
+     "order": 3,
+     "action": "Проверить журнал отправки писем"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Первые 3 запроса принимаются и письма отправляются",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "4-й запрос отклоняется с 429 RATE_LIMITED и заголовком Retry-After",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "В журнале ровно 3 отправки за окно; 4-го письма нет",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-05",
+   "suite_id": "S1",
+   "title": "Подтверждение email активирует аккаунт",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "UC-02",
+    "FR-04"
+   ],
+   "source_quote": "Сценарий: Подтверждение email. Актор: Гость. Результат: Аккаунт активирован.",
+   "preconditions": [
+    "Создан аккаунт в статусе «не подтверждён», получена ссылка"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Перейти по ссылке подтверждения (POST /v1/auth/verify-email)"
+    },
+    {
+     "order": 2,
+     "action": "Проверить статус аккаунта"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Ответ 200",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Аккаунт активирован, email_verified_at заполнен",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Событие подтверждения email записано в аудит",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ переходов состояний"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-06",
+   "suite_id": "S1",
+   "title": "Неподтверждённый аккаунт удаляется через заданный период (7 дней по умолчанию)",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-07"
+   ],
+   "source_quote": "Система СЛЕДУЕТ позволять отложенную активацию с удалением неподтверждённых аккаунтов через заданный период (по умолчанию 7 дней)",
+   "preconditions": [
+    "Аккаунт создан 7 дней назад и не подтверждён",
+    "Срок удаления настроен как 7 дней"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Запустить задачу очистки неподтверждённых аккаунтов"
+    },
+    {
+     "order": 2,
+     "action": "Проверить наличие аккаунта"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Аккаунт старше настроенного периода удалён",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Аккаунт, созданный менее 7 дней назад, не удалён",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Событие очистки отражено в журнале",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений",
+    "Анализ переходов состояний"
+   ],
+   "priority": "low",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-07",
+   "suite_id": "S1",
+   "title": "Регистрация через OIDC-провайдера привязывается к аккаунту по подтверждённому email",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-06"
+   ],
+   "source_quote": "Система МОЖЕТ поддерживать регистрацию через внешних провайдеров (OIDC) с привязкой к существующему аккаунту по подтверждённому email",
+   "preconditions": [
+    "Настроен тестовый OIDC-провайдер",
+    "Существует подтверждённый аккаунт qa.auth.01@example.com"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить вход/регистрацию через OIDC с claim email = qa.auth.01@example.com"
+    },
+    {
+     "order": 2,
+     "action": "Повторить вход через OIDC для email, отсутствующего в системе"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Для существующего подтверждённого email создаётся привязка, дубликат аккаунта не создаётся",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Для нового email создаётся аккаунт",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Привязка к неподтверждённому email не выполняется",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Таблица решений",
+    "Анализ переходов состояний"
+   ],
+   "priority": "low",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-08",
+   "suite_id": "S1",
+   "title": "Ссылка подтверждения email одноразовая и криптостойкая",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "BR-04"
+   ],
+   "source_quote": "Коды подтверждения и ссылки одноразовые, криптостойкие (≥ 128 бит энтропии), хранятся в виде хеша",
+   "preconditions": [
+    "Аккаунт подтверждён с использованием ссылки"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Повторно использовать уже применённую ссылку подтверждения"
+    },
+    {
+     "order": 2,
+     "action": "Проанализировать энтропию и формат токена из письма"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Повторное использование возвращает 410, состояние аккаунта не меняется",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Токен имеет не менее 128 бит энтропии и хранится в БД в виде хеша",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-09",
+   "suite_id": "S2",
+   "title": "Успешный вход по email и паролю создаёт сессию и токены",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-10",
+    "AC-01",
+    "UC-03"
+   ],
+   "source_quote": "Система ДОЛЖНА аутентифицировать по email/логину и паролю",
+   "preconditions": [
+    "Аккаунт qa.user@example.com активен, email подтверждён",
+    "MFA не настроена"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Отправить POST /v1/auth/login с корректными email и паролем"
+    },
+    {
+     "order": 2,
+     "action": "Проверить тело ответа и запись в аудите"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Ответ 200 с access и refresh токенами",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Создана сессия, привязанная к refresh token",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Событие успешного входа записано в аудит",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "critical",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-10",
+   "suite_id": "S2",
+   "title": "Неверный пароль возвращает нейтральную ошибку",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-17",
+    "AC-02"
+   ],
+   "source_quote": "Система ДОЛЖНА возвращать одинаковые по смыслу и времени ответы для «неверный пароль» и «нет такого пользователя»",
+   "preconditions": [
+    "Аккаунт qa.user@example.com существует"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Отправить POST /v1/auth/login с корректным email и неверным паролем"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Ответ 401 AUTH_INVALID_CREDENTIALS с сообщением «Неверный логин или пароль»",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Сообщение не указывает, что именно неверно",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Токены и сессия не создаются",
+     "step_order": null
+    },
+    {
+     "order": 4,
+     "expected": "Счётчик неудачных попыток инкрементирован",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "critical",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-11",
+   "suite_id": "S2",
+   "title": "Ответ для несуществующего пользователя идентичен ответу при неверном пароле",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-17"
+   ],
+   "source_quote": "Система ДОЛЖНА возвращать одинаковые по смыслу и времени ответы для «неверный пароль» и «нет такого пользователя»",
+   "preconditions": [
+    "Аккаунт qa.user@example.com существует",
+    "Адрес qa.absent@example.com отсутствует"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить вход с существующим email и неверным паролем"
+    },
+    {
+     "order": 2,
+     "action": "Выполнить вход с несуществующим email и произвольным паролем"
+    },
+    {
+     "order": 3,
+     "action": "Сравнить статус, тело и время ответа"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Статус 401 и тело ответа идентичны в обоих случаях",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Разница во времени ответа статистически незначима",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности",
+    "Попарное тестирование"
+   ],
+   "priority": "critical",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-12",
+   "suite_id": "S2",
+   "title": "Сравнение пароля выполняется за постоянное время",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-12"
+   ],
+   "source_quote": "Система ДОЛЖНА сравнивать пароли за постоянное время (constant-time)",
+   "preconditions": [
+    "Настроен доступ к метрикам времени обработки запроса входа"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Измерить время проверки пароля при совпадении первых 1, 16, 31 символов и при полном несовпадении"
+    },
+    {
+     "order": 2,
+     "action": "Повторить замер не менее 100 раз для каждого случая"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Распределения времени для всех случаев статистически неразличимы",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Отсутствует зависимость времени от длины совпавшего префикса",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-13",
+   "suite_id": "S2",
+   "title": "Пароли хранятся только как стойкий хеш с уникальной солью",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-11"
+   ],
+   "source_quote": "Система ДОЛЖНА хранить пароли только в виде стойкого хеша (Argon2id, параметры по OWASP; резерв — bcrypt cost ≥ 12) с уникальной солью",
+   "preconditions": [
+    "В системе создано два аккаунта с одинаковым паролем"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Проверить значения password_hash в БД"
+    },
+    {
+     "order": 2,
+     "action": "Проверить алгоритм и параметры хеширования"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Значения полей не содержат открытого пароля",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Алгоритм Argon2id (или bcrypt cost ≥ 12) с уникальной солью для каждого аккаунта",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Хеши двух одинаковых паролей различаются",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-14",
+   "suite_id": "S2",
+   "title": "Заблокированный и деактивированный аккаунт не проходит аутентификацию",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-19"
+   ],
+   "source_quote": "Система ДОЛЖНА блокировать вход для заблокированных/деактивированных аккаунтов с нейтральным сообщением",
+   "preconditions": [
+    "Аккаунт A заблокирован администратором",
+    "Аккаунт B деактивирован"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить вход в аккаунт A с корректным паролем"
+    },
+    {
+     "order": 2,
+     "action": "Выполнить вход в аккаунт B с корректным паролем"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Оба входа отклоняются, сессия не создаётся",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Сообщение нейтрально и не раскрывает статус аккаунта (нет формулировок «заблокирован»/«деактивирован»)",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Таблица решений"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-15",
+   "suite_id": "S2",
+   "title": "Границы длины пароля: 7 символов отклоняются, 8 принимаются",
+   "type": "boundary",
+   "automation": "manual",
+   "requirement_refs": [
+    "BR-01"
+   ],
+   "source_quote": "Пароль: минимум 8 символов; максимальная длина не менее 64 символов, допускаются все печатные символы и Unicode; без обязательных классов символов.",
+   "preconditions": [
+    "Форма регистрации/смены пароля доступна"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Установить пароль длиной 7 символов",
+     "test_data": "7 символов"
+    },
+    {
+     "order": 2,
+     "action": "Установить пароль длиной 8 символов",
+     "test_data": "8 символов"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Пароль из 7 символов отклоняется с VALIDATION_ERROR",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Пароль из 8 символов принимается",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-16",
+   "suite_id": "S2",
+   "title": "Пароль длиной 64+ символа с Unicode принимается без требований к классам",
+   "type": "boundary",
+   "automation": "manual",
+   "requirement_refs": [
+    "BR-01"
+   ],
+   "source_quote": "Пароль: минимум 8 символов; максимальная длина не менее 64 символов, допускаются все печатные символы и Unicode; без обязательных классов символов.",
+   "preconditions": [
+    "Форма регистрации/смены пароля доступна"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Установить пароль из 64 символов, включая Unicode и спецсимволы",
+     "test_data": "64 символа"
+    },
+    {
+     "order": 2,
+     "action": "Установить пароль из 65 символов",
+     "test_data": "65 символов"
+    },
+    {
+     "order": 3,
+     "action": "Установить пароль только из строчных букв длиной 12 символов",
+     "test_data": "только строчные буквы"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Пароли длиной 64 и 65 символов принимаются",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Unicode-символы допускаются",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Пароль без заглавных букв/цифр/спецсимволов принимается: обязательных классов нет",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений",
+    "Классы эквивалентности"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-17",
+   "suite_id": "S2",
+   "title": "Пароль, равный email, из топ-списка или скомпрометированный, отклоняется",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "BR-02",
+    "FR-42"
+   ],
+   "source_quote": "Пароль не ДОЛЖЕН совпадать с email/логином и входить в топ-список слабых паролей",
+   "preconditions": [
+    "Форма смены пароля доступна для аккаунта qa.user@example.com"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Установить пароль qa.user@example.com"
+    },
+    {
+     "order": 2,
+     "action": "Установить пароль из топ-списка слабых",
+     "test_data": "qwerty123"
+    },
+    {
+     "order": 3,
+     "action": "Установить пароль из списка скомпрометированных",
+     "test_data": "известный скомпрометированный пароль"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Все три попытки отклоняются с VALIDATION_ERROR",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Сообщение не раскрывает, в каком списке найден пароль",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности",
+    "Таблица решений"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-18",
+   "suite_id": "S2",
+   "title": "Граница истории паролей: последние 5 паролей нельзя повторить",
+   "type": "boundary",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-43"
+   ],
+   "source_quote": "Система СЛЕДУЕТ запрещать повторное использование последних N паролей (N ≥ 5)",
+   "preconditions": [
+    "Пользователь сменил пароль 5 раз; сохранены P1…P5"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Попробовать установить пароль P5"
+    },
+    {
+     "order": 2,
+     "action": "Попробовать установить пароль P6 (не использовался)"
+    },
+    {
+     "order": 3,
+     "action": "Попробовать установить пароль P1"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "P5 и P1 отклоняются как недавно использованные",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "P6 принимается",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-19",
+   "suite_id": "S2",
+   "title": "Отсутствует принудительная периодическая смена пароля",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-44"
+   ],
+   "source_quote": "Система НЕ ДОЛЖНА требовать принудительной периодической смены пароля без признаков компрометации",
+   "preconditions": [
+    "Аккаунт с паролем, установленным более 180 дней назад, без признаков компрометации"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Войти в аккаунт"
+    },
+    {
+     "order": 2,
+     "action": "Проверить требования сменить пароль и доступ к функциям"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Вход выполняется без требования сменить пароль",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Нет блокировки функций и принудительного редиректа на смену пароля",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-20",
+   "suite_id": "S2",
+   "title": "CAPTCHA включается после 5 неудачных попыток за 15 минут",
+   "type": "boundary",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-16",
+    "BR-03"
+   ],
+   "source_quote": "Система ДОЛЖНА применять защиту от автоматизированного подбора: rate limiting, прогрессивные задержки, CAPTCHA после 5 неудачных попыток за 15 минут и временная блокировка после 10 (BR-03).",
+   "preconditions": [
+    "Аккаунт qa.user@example.com существует"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить 4 неудачных попытки за 15 минут"
+    },
+    {
+     "order": 2,
+     "action": "Выполнить 5-ю неудачную попытку"
+    },
+    {
+     "order": 3,
+     "action": "Проверить требование CAPTCHA и задержку"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "После 4 попыток CAPTCHA не требуется",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "5-я попытка требует CAPTCHA и сопровождается прогрессивной задержкой",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Без прохождения CAPTCHA дальнейшие попытки не обрабатываются",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений"
+   ],
+   "priority": "critical",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-21",
+   "suite_id": "S2",
+   "title": "После 10 неудачных попыток вход блокируется на 15 минут (423)",
+   "type": "boundary",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-16",
+    "BR-03",
+    "AC-03"
+   ],
+   "source_quote": "Система ДОЛЖНА применять защиту от автоматизированного подбора: rate limiting, прогрессивные задержки, CAPTCHA после 5 неудачных попыток за 15 минут и временная блокировка после 10 (BR-03).",
+   "preconditions": [
+    "Аккаунт qa.user@example.com существует",
+    "Выполнено 10 неудачных попыток за 15 минут"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить следующую попытку входа с корректным паролем"
+    },
+    {
+     "order": 2,
+     "action": "Выждать 15 минут и повторить вход"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Попытка возвращает 423 AUTH_ACCOUNT_LOCKED, сообщение без точного времени разблокировки",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Событие блокировки записано в аудит",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Через 15 минут вход с корректным паролем успешен без участия администратора",
+     "step_order": null
+    },
+    {
+     "order": 4,
+     "expected": "Аккаунт не блокируется навсегда",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений",
+    "Анализ переходов состояний"
+   ],
+   "priority": "critical",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-22",
+   "suite_id": "S2",
+   "title": "Для администратора сессия не создаётся до успешной проверки TOTP",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-14",
+    "FR-13",
+    "AC-04",
+    "UC-04"
+   ],
+   "source_quote": "Система ДОЛЖНА требовать MFA для административных ролей",
+   "preconditions": [
+    "Пользователь admin@example.com с ролью admin и настроенным TOTP"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Ввести корректный пароль"
+    },
+    {
+     "order": 2,
+     "action": "Проверить отсутствие сессии и наличие mfaToken"
+    },
+    {
+     "order": 3,
+     "action": "Ввести корректный TOTP-код"
+    },
+    {
+     "order": 4,
+     "action": "Проверить сессию"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "После пароля возвращается AUTH_MFA_REQUIRED (401) с mfaToken; сессия не создана",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "После корректного TOTP создаётся сессия и выдаются токены",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Доступ к административным эндпоинтам без второго фактора невозможен",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ переходов состояний",
+    "Таблица решений"
+   ],
+   "priority": "critical",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-23",
+   "suite_id": "S2",
+   "title": "Неверный TOTP-код отклоняет второй фактор",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-13"
+   ],
+   "source_quote": "Система ДОЛЖНА поддерживать MFA: TOTP (RFC 6238) и recovery-коды (≥ 10 одноразовых); СЛЕДУЕТ поддерживать WebAuthn/Passkeys.",
+   "preconditions": [
+    "Пользователь на шаге проверки второго фактора"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Ввести неверный 6-значный TOTP-код"
+    },
+    {
+     "order": 2,
+     "action": "Ввести истёкший TOTP-код"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Ответ 401 AUTH_MFA_INVALID с нейтральным сообщением",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Сессия не создаётся; остаток попыток не указывается точно",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений",
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-24",
+   "suite_id": "S2",
+   "title": "Recovery-код одноразовый",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-13"
+   ],
+   "source_quote": "Система ДОЛЖНА поддерживать MFA: TOTP (RFC 6238) и recovery-коды (≥ 10 одноразовых); СЛЕДУЕТ поддерживать WebAuthn/Passkeys.",
+   "preconditions": [
+    "У пользователя выпущены recovery-коды"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Использовать recovery-код для входа"
+    },
+    {
+     "order": 2,
+     "action": "Повторно использовать тот же код"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Первый вход успешен",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Повторное использование отклоняется с AUTH_RECOVERY_CODE_INVALID",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-25",
+   "suite_id": "S2",
+   "title": "Выпускается не менее 10 recovery-кодов; исчерпание обрабатывается",
+   "type": "boundary",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-13"
+   ],
+   "source_quote": "Система ДОЛЖНА поддерживать MFA: TOTP (RFC 6238) и recovery-коды (≥ 10 одноразовых); СЛЕДУЕТ поддерживать WebAuthn/Passkeys.",
+   "preconditions": [
+    "MFA настроена, recovery-коды выпущены"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Проверить количество выпущенных кодов"
+    },
+    {
+     "order": 2,
+     "action": "Использовать все коды по одному"
+    },
+    {
+     "order": 3,
+     "action": "Запросить вход с recovery-кодом после исчерпания"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Выпущено не менее 10 уникальных кодов",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Каждый код работает однократно",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "После исчерпания возвращается 403 AUTH_RECOVERY_CODES_EXHAUSTED",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-26",
+   "suite_id": "S2",
+   "title": "«Запомнить устройство» действует ограниченный срок и отзывается",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-18"
+   ],
+   "source_quote": "Система СЛЕДУЕТ поддерживать «запомнить устройство» для MFA с явным сроком и возможностью отзыва",
+   "preconditions": [
+    "Пользователь с настроенным TOTP",
+    "Включена опция «запомнить устройство»"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Войти с MFA и отметить «запомнить устройство»"
+    },
+    {
+     "order": 2,
+     "action": "Повторно войти с того же устройства"
+    },
+    {
+     "order": 3,
+     "action": "Отозвать доверенное устройство и войти снова"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Повторный вход в пределах срока не требует второго фактора",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Срок действия доверенного устройства отображается пользователю",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "После отзыва требуется MFA",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ переходов состояний",
+    "Таблица решений"
+   ],
+   "priority": "low",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-79",
+   "suite_id": "S2",
+   "title": "Управление факторами MFA: добавление, подтверждение, удаление и перевыпуск кодов",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "UC-08",
+    "FR-13"
+   ],
+   "source_quote": "Сценарий: Управление MFA. Актор: Пользователь. Результат: Добавление/удаление факторов, recovery-коды.",
+   "preconditions": [
+    "Пользователь аутентифицирован, MFA не настроена"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Создать TOTP-фактор POST /v1/auth/mfa/factors"
+    },
+    {
+     "order": 2,
+     "action": "Подтвердить фактор кодом"
+    },
+    {
+     "order": 3,
+     "action": "Перевыпустить recovery-коды POST /v1/auth/mfa/recovery-codes"
+    },
+    {
+     "order": 4,
+     "action": "Удалить фактор DELETE /v1/auth/mfa/factors/{id}"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Фактор создан (201) и подтверждён (200)",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Перевыпуск возвращает новый набор кодов и инвалидирует прежние",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Удаление фактора возвращает 204; вход больше не требует второй фактор",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ переходов состояний"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-27",
+   "suite_id": "S2",
+   "title": "Повторная настройка фактора MFA того же типа отклоняется",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "UC-08"
+   ],
+   "source_quote": "Сценарий: Управление MFA. Актор: Пользователь. Результат: Добавление/удаление факторов, recovery-коды.",
+   "preconditions": [
+    "TOTP-фактор уже настроен и подтверждён"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Создать новый TOTP-фактор"
+    },
+    {
+     "order": 2,
+     "action": "Запросить удаление несуществующего фактора"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Создание дубликата возвращает 409 AUTH_MFA_FACTOR_EXISTS",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Удаление несуществующего фактора возвращает 404 AUTH_MFA_FACTOR_NOT_FOUND",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Таблица решений"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-28",
+   "suite_id": "S3",
+   "title": "Сроки жизни access и refresh токенов соответствуют требованиям",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-20",
+    "BR-06",
+    "NFR-S09"
+   ],
+   "source_quote": "Система ДОЛЖНА выдавать access token (JWT, срок ≤ 15 мин) и refresh token (срок ≤ 30 дней)",
+   "preconditions": [
+    "Пользователь успешно аутентифицирован"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Декодировать access token и проверить exp"
+    },
+    {
+     "order": 2,
+     "action": "Проверить expires_at refresh token в БД"
+    },
+    {
+     "order": 3,
+     "action": "Попробовать использовать access token после истечения"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Срок жизни access token ≤ 15 минут",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Срок жизни refresh token ≤ 30 дней",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Истёкший access token отклоняется с 401 AUTH_TOKEN_EXPIRED",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-29",
+   "suite_id": "S3",
+   "title": "Ротация refresh token и обнаружение повторного использования",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-21",
+    "AC-05"
+   ],
+   "source_quote": "Refresh token ДОЛЖЕН быть ротируемым (rotation) с обнаружением повторного использования и отзывом семейства токенов",
+   "preconditions": [
+    "Пользователь имеет действующий refresh token R1 и активную сессию"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Обновить токены по R1"
+    },
+    {
+     "order": 2,
+     "action": "Повторно использовать R1"
+    },
+    {
+     "order": 3,
+     "action": "Проверить состояние сессий"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Первый запрос возвращает новую пару; R1 помечен использованным",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Повторное использование R1 возвращает 401 и отзывает всё семейство токенов",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Все сессии семейства завершены",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ переходов состояний"
+   ],
+   "priority": "critical",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-30",
+   "suite_id": "S3",
+   "title": "Пользователь отзывает конкретную сессию и все сессии",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-22",
+    "FR-27",
+    "UC-09"
+   ],
+   "source_quote": "Система ДОЛЖНА поддерживать отзыв сессий: пользователем (все/конкретная), администратором, при смене/сбросе пароля",
+   "preconditions": [
+    "Пользователь аутентифицирован в двух устройствах"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Получить список сессий GET /v1/me/sessions"
+    },
+    {
+     "order": 2,
+     "action": "Отозвать одну сессию DELETE /v1/me/sessions/{id}"
+    },
+    {
+     "order": 3,
+     "action": "Отозвать все сессии POST /v1/me/sessions/revoke-all"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Список содержит обе активные сессии",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Отозванная сессия исчезает из списка, её refresh token недействителен",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "После revoke-all все refresh token недействительны, требуется повторный вход",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ переходов состояний"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-78",
+   "suite_id": "S3",
+   "title": "Список сессий содержит устройство, время и геолокацию",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-45"
+   ],
+   "source_quote": "Пользователь СЛЕДУЕТ видеть список активных сессий (устройство, время, геолокация) и отзывать их",
+   "preconditions": [
+    "Пользователь аутентифицирован с двух разных устройств/IP"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Открыть раздел активных сессий"
+    },
+    {
+     "order": 2,
+     "action": "Сравнить записи с данными входов"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Для каждой сессии отображаются устройство, время последней активности и геолокация",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Данные соответствуют фактическим входам; чужие сессии не отображаются",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-31",
+   "suite_id": "S3",
+   "title": "Граница idle-timeout административной сессии: 30 минут",
+   "type": "boundary",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-23"
+   ],
+   "source_quote": "Система ДОЛЖНА применять idle-timeout (по умолчанию 30 мин для админ-интерфейса, 7 дней для обычного) и absolute-timeout (≤ 12 ч для админ-интерфейса). Absolute-timeout применяется только к админ-интерфейсу; для обычных пользовательских сессий absolute-timeout не применяется.",
+   "preconditions": [
+    "Администратор аутентифицирован"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Бездействовать 29 минут и выполнить запрос",
+     "test_data": "29 мин"
+    },
+    {
+     "order": 2,
+     "action": "Бездействовать 31 минуту и выполнить запрос",
+     "test_data": "31 мин"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Через 29 минут сессия активна",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Через 31 минуту сессия завершена, требуется повторный вход",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-32",
+   "suite_id": "S3",
+   "title": "Граница idle-timeout обычной сессии: 7 дней, absolute-timeout отсутствует",
+   "type": "boundary",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-23"
+   ],
+   "source_quote": "Система ДОЛЖНА применять idle-timeout (по умолчанию 30 мин для админ-интерфейса, 7 дней для обычного) и absolute-timeout (≤ 12 ч для админ-интерфейса). Absolute-timeout применяется только к админ-интерфейсу; для обычных пользовательских сессий absolute-timeout не применяется.",
+   "preconditions": [
+    "Обычный пользователь аутентифицирован, активность сохраняется"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Бездействовать 6 дней 23 часа",
+     "test_data": "6 д 23 ч"
+    },
+    {
+     "order": 2,
+     "action": "Бездействовать 7 дней 1 час",
+     "test_data": "7 д 1 ч"
+    },
+    {
+     "order": 3,
+     "action": "Поддерживать активность более 12 часов подряд"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Через 6 дней 23 часа сессия активна",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Через 7 дней 1 час сессия завершена",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "При непрерывной активности сессия не завершается по absolute-timeout (не применяется к обычным сессиям)",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений",
+    "Таблица решений"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-33",
+   "suite_id": "S3",
+   "title": "Absolute-timeout административной сессии не превышает 12 часов",
+   "type": "boundary",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-23"
+   ],
+   "source_quote": "Система ДОЛЖНА применять idle-timeout (по умолчанию 30 мин для админ-интерфейса, 7 дней для обычного) и absolute-timeout (≤ 12 ч для админ-интерфейса). Absolute-timeout применяется только к админ-интерфейсу; для обычных пользовательских сессий absolute-timeout не применяется.",
+   "preconditions": [
+    "Администратор аутентифицирован и активно работает"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Активно работать 11 часов 59 минут",
+     "test_data": "11 ч 59 мин"
+    },
+    {
+     "order": 2,
+     "action": "Активно работать 12 часов 1 минуту",
+     "test_data": "12 ч 01 мин"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "До 12 часов сессия активна при наличии активности",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "После 12 часов сессия принудительно завершается независимо от активности",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-34",
+   "suite_id": "S3",
+   "title": "Аутентификационные cookie выставляются с защитными атрибутами",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-25"
+   ],
+   "source_quote": "Система ДОЛЖНА поддерживать безопасные cookie: HttpOnly, Secure, SameSite=Lax/Strict, префикс __Host-",
+   "preconditions": [
+    "Пользователь успешно аутентифицирован в web-клиенте"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Проверить Set-Cookie ответа входа и последующих запросов"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Cookie содержат HttpOnly, Secure, SameSite=Lax/Strict",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Имя cookie использует префикс __Host-",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Cookie недоступны из JavaScript",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-35",
+   "suite_id": "S3",
+   "title": "Запрос с недоверенного Origin не получает CORS-разрешения",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-26"
+   ],
+   "source_quote": "CORS ДОЛЖЕН быть ограничен списком доверенных origin",
+   "preconditions": [
+    "Настроен список доверенных origin"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить preflight OPTIONS с Origin https://evil.example.com"
+    },
+    {
+     "order": 2,
+     "action": "Выполнить preflight с доверенным origin"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Для недоверенного origin заголовок Access-Control-Allow-Origin отсутствует",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Для доверенного origin preflight успешен",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-36",
+   "suite_id": "S3",
+   "title": "Запрос с cookie-сессией без CSRF-токена отклоняется",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-S03"
+   ],
+   "source_quote": "CSRF-токены для cookie-сессий; SameSite-политика; проверка Origin/Referer",
+   "preconditions": [
+    "Пользователь аутентифицирован через cookie-сессию"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Отправить изменяющий запрос без CSRF-токена"
+    },
+    {
+     "order": 2,
+     "action": "Отправить запрос с неверным Origin/Referer"
+    },
+    {
+     "order": 3,
+     "action": "Отправить запрос с корректным CSRF-токеном"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Запрос без CSRF-токена отклоняется (403)",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Запрос с неверным Origin/Referer отклоняется",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Запрос с корректным CSRF-токеном выполняется",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Таблица решений"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-37",
+   "suite_id": "S3",
+   "title": "CSP страниц аутентификации запрещает inline-скрипты",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-S04"
+   ],
+   "source_quote": "CSP с запретом inline-скриптов на страницах аутентификации",
+   "preconditions": [
+    "Доступны страницы входа, регистрации и MFA"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Проверить заголовок Content-Security-Policy"
+    },
+    {
+     "order": 2,
+     "action": "Попробовать выполнить inline-скрипт на странице входа"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "CSP присутствует и не содержит unsafe-inline для script-src",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Inline-скрипт блокируется браузером",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-38",
+   "suite_id": "S3",
+   "title": "Токен с неверной подписью или claim’ами отклоняется",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-S09"
+   ],
+   "source_quote": "Обязательная проверка подписи и claim'ов токенов (iss, aud, exp, nbf)",
+   "preconditions": [
+    "Получен валидный access token"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Подменить подпись токена"
+    },
+    {
+     "order": 2,
+     "action": "Изменить aud"
+    },
+    {
+     "order": 3,
+     "action": "Установить истёкший exp"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Все подменённые токены отклоняются с 401",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Проверяются iss, aud, exp, nbf",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности",
+    "Таблица решений"
+   ],
+   "priority": "critical",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-39",
+   "suite_id": "S4",
+   "title": "Ответ на запрос сброса пароля нейтрален для существующего и несуществующего email",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-31",
+    "AC-06"
+   ],
+   "source_quote": "Ответ на запрос сброса ДОЛЖЕН быть нейтральным независимо от существования аккаунта",
+   "preconditions": [
+    "Аккаунт qa.user@example.com существует",
+    "Адрес qa.absent@example.com отсутствует"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Отправить POST /v1/auth/password/forgot для существующего адреса"
+    },
+    {
+     "order": 2,
+     "action": "Отправить запрос для несуществующего адреса"
+    },
+    {
+     "order": 3,
+     "action": "Сравнить ответы"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Оба запроса возвращают идентичный ответ 202",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Для существующего адреса письмо отправлено, для несуществующего — нет",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Ответ не раскрывает существование аккаунта",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности",
+    "Попарное тестирование"
+   ],
+   "priority": "critical",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-40",
+   "suite_id": "S4",
+   "title": "Ссылка сброса пароля действует не более 60 минут и однократно",
+   "type": "boundary",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-30"
+   ],
+   "source_quote": "Система ДОЛЖНА предоставлять сброс пароля по одноразовой ссылке со сроком ≤ 60 мин и одноразовым использованием",
+   "preconditions": [
+    "Запрошен сброс пароля, получена ссылка"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Применить ссылку через 59 минут",
+     "test_data": "59 мин"
+    },
+    {
+     "order": 2,
+     "action": "Применить новую ссылку через 61 минуту",
+     "test_data": "61 мин"
+    },
+    {
+     "order": 3,
+     "action": "Повторно применить уже использованную ссылку"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Ссылка в пределах 60 минут позволяет сменить пароль",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Ссылка старше 60 минут отклоняется с 410",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Повторное использование возвращает 410",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений",
+    "Анализ переходов состояний"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-41",
+   "suite_id": "S4",
+   "title": "После успешного сброса пароля все активные сессии отозваны",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-32",
+    "FR-30",
+    "UC-06"
+   ],
+   "source_quote": "После успешного сброса пароля все активные сессии ДОЛЖНЫ быть отозваны",
+   "preconditions": [
+    "Пользователь аутентифицирован на двух устройствах",
+    "Выполнен сброс пароля"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Проверить список сессий после сброса"
+    },
+    {
+     "order": 2,
+     "action": "Попробовать обновить токен со старого устройства"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Список активных сессий пуст",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Refresh token старого устройства отклоняется с 401",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Вход возможен только с новым паролем",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ переходов состояний"
+   ],
+   "priority": "critical",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-42",
+   "suite_id": "S4",
+   "title": "Уведомления о смене пароля и входе с нового устройства отправляются",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-33"
+   ],
+   "source_quote": "Система СЛЕДУЕТ уведомлять пользователя о смене пароля/email и о новых входах с новых устройств",
+   "preconditions": [
+    "Настроен тестовый почтовый ящик пользователя"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Сменить пароль"
+    },
+    {
+     "order": 2,
+     "action": "Выполнить вход с нового устройства"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Отправлено уведомление о смене пароля",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Отправлено уведомление о входе с нового устройства",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Уведомления не содержат паролей и токенов",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-43",
+   "suite_id": "S5",
+   "title": "Смена пароля с подтверждением текущего отзывает прочие сессии",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-40",
+    "UC-07"
+   ],
+   "source_quote": "Пользователь ДОЛЖЕН иметь возможность изменить пароль с подтверждением текущего",
+   "preconditions": [
+    "Пользователь аутентифицирован на двух устройствах"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Сменить пароль, указав корректный текущий пароль"
+    },
+    {
+     "order": 2,
+     "action": "Проверить сессии и вход со старым паролем"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Пароль обновлён (200)",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Прочие сессии отозваны",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Вход со старым паролем отклоняется",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ переходов состояний"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-44",
+   "suite_id": "S5",
+   "title": "Смена пароля без корректного текущего пароля отклоняется",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-40"
+   ],
+   "source_quote": "Пользователь ДОЛЖЕН иметь возможность изменить пароль с подтверждением текущего",
+   "preconditions": [
+    "Пользователь аутентифицирован"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Сменить пароль, указав неверный текущий пароль"
+    },
+    {
+     "order": 2,
+     "action": "Повторить без поля текущего пароля"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Оба запроса отклоняются с 400/401 и VALIDATION_ERROR/AUTH_INVALID_CREDENTIALS",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Пароль не изменён, сессии не отозваны",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-45",
+   "suite_id": "S5",
+   "title": "Смена email требует подтверждения и сохраняет уникальность адреса",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-41",
+    "BR-09"
+   ],
+   "source_quote": "Пользователь ДОЛЖЕН иметь возможность изменить email с подтверждением нового адреса",
+   "preconditions": [
+    "Пользователь с подтверждённым email qa.user@example.com"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Запросить смену email на qa.new@example.com"
+    },
+    {
+     "order": 2,
+     "action": "Подтвердить новый адрес"
+    },
+    {
+     "order": 3,
+     "action": "Проверить вход по старому и новому адресу"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Запрос принят (202), до подтверждения активен старый email",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "После подтверждения активен новый email, старый освобождён",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Событие смены email записано в аудит",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ переходов состояний",
+    "Таблица решений"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-46",
+   "suite_id": "S5",
+   "title": "Повторный запрос смены email до подтверждения отклоняется",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "BR-09"
+   ],
+   "source_quote": "Один пользователь — один активный email; смена email требует подтверждения обоих адресов; если старый адрес недоступен, смена выполняется через процедуру поддержки с идентификацией пользователя.",
+   "preconditions": [
+    "Запрошена смена email, подтверждение не завершено"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Повторно запросить смену email"
+    },
+    {
+     "order": 2,
+     "action": "Попытаться сменить email на занятый адрес"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Повторный запрос возвращает 409 AUTH_EMAIL_CHANGE_PENDING",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Занятый адрес отклоняется с 409, email не меняется",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Таблица решений"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-47",
+   "suite_id": "S5",
+   "title": "Пароли и секреты не возвращаются в API-ответах и не отображаются в UI",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "BR-10"
+   ],
+   "source_quote": "Пароли и секреты никогда не возвращаются в API-ответах и не отображаются в UI",
+   "preconditions": [
+    "Доступны профиль пользователя и ответы API аутентификации"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Просмотреть ответы /v1/auth/login, /v1/me, смены пароля"
+    },
+    {
+     "order": 2,
+     "action": "Просмотреть UI профиля и экраны MFA"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Ответы не содержат password_hash, паролей, токенов MFA и recovery-кодов",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "UI не отображает пароли и секреты",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-48",
+   "suite_id": "S5",
+   "title": "Удаление аккаунта: soft-delete 30 дней и анонимизация",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "BR-08"
+   ],
+   "source_quote": "Удаление аккаунта — soft-delete: аккаунт хранится 30 календарных дней, затем персональные данные анонимизируются; сроки хранения PII — по политике retention (NFR-V02).",
+   "preconditions": [
+    "Аккаунт с данными профиля существует"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Удалить аккаунт"
+    },
+    {
+     "order": 2,
+     "action": "Проверить состояние через 29 дней"
+    },
+    {
+     "order": 3,
+     "action": "Проверить данные через 31 день"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Аккаунт переведён в soft-delete, вход невозможен",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Через 29 дней данные доступны для восстановления",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Через 30 дней PII анонимизированы, восстановление невозможно",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений",
+    "Анализ переходов состояний"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-49",
+   "suite_id": "S6",
+   "title": "Пользователь без роли admin получает 403 на /v1/admin/users",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-50",
+    "FR-51",
+    "AC-07",
+    "UC-12"
+   ],
+   "source_quote": "Система ДОЛЖНА реализовывать RBAC с проверкой прав на каждом защищённом эндпоинте (deny-by-default)",
+   "preconditions": [
+    "Пользователь без роли admin аутентифицирован"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить GET /v1/admin/users"
+    },
+    {
+     "order": 2,
+     "action": "Проверить журнал аудита"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Ответ 403 AUTH_FORBIDDEN с сообщением «Недостаточно прав»",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Событие попытки доступа зафиксировано в аудите",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Скрытие элемента в UI не влияет на результат — серверная проверка отказывает",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Таблица решений"
+   ],
+   "priority": "critical",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-50",
+   "suite_id": "S6",
+   "title": "Deny-by-default: защищённый эндпоинт без правила доступа отклоняет запрос",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-50"
+   ],
+   "source_quote": "Система ДОЛЖНА реализовывать RBAC с проверкой прав на каждом защищённом эндпоинте (deny-by-default)",
+   "preconditions": [
+    "В конфигурации политики отсутствует правило для тестового эндпоинта"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Вызвать эндпоинт от аутентифицированного пользователя"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Ответ 403; доступ не предоставляется при отсутствии явного разрешения",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Таблица решений"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-51",
+   "suite_id": "S6",
+   "title": "Назначение роли фиксируется в аудите и применяется немедленно",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-52",
+    "UC-11"
+   ],
+   "source_quote": "Администратор ДОЛЖЕН назначать/снимать роли с обязательным аудитом и запретом самоповышения прав",
+   "preconditions": [
+    "Администратор с правом управления ролями",
+    "Пользователь без роли support"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Назначить роль support через POST /v1/admin/users/{id}/roles"
+    },
+    {
+     "order": 2,
+     "action": "Проверить права пользователя"
+    },
+    {
+     "order": 3,
+     "action": "Проверить событие аудита"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Ответ 200, роль назначена",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Права применяются без повторного входа",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Событие содержит инициатора, объект и назначенную роль",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ переходов состояний"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-52",
+   "suite_id": "S6",
+   "title": "Самоповышение прав и изменение чужой роли сверх полномочий запрещены",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-52"
+   ],
+   "source_quote": "Администратор ДОЛЖЕН назначать/снимать роли с обязательным аудитом и запретом самоповышения прав",
+   "preconditions": [
+    "Администратор с ограниченными правами",
+    "Пользователь без роли admin"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Попытаться назначить себе роль admin"
+    },
+    {
+     "order": 2,
+     "action": "Пользователь без прав пытается изменить роль другого"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Обе попытки отклоняются с 403 ADMIN_ROLE_ASSIGN_FORBIDDEN",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Роли не изменены, события зафиксированы в аудите",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Таблица решений"
+   ],
+   "priority": "critical",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-53",
+   "suite_id": "S6",
+   "title": "Блокировка пользователя завершает его сессии и отзывает доступ",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-53",
+    "UC-10"
+   ],
+   "source_quote": "Система ДОЛЖНА поддерживать блокировку/разблокировку и деактивацию аккаунтов",
+   "preconditions": [
+    "Пользователь аутентифицирован на двух устройствах",
+    "Администратор имеет право блокировки"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить POST /v1/admin/users/{id}/block"
+    },
+    {
+     "order": 2,
+     "action": "Проверить сессии пользователя и попытку входа"
+    },
+    {
+     "order": 3,
+     "action": "Выполнить разблокировку и войти"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Ответ 204; сессии завершены, refresh token недействительны",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Вход заблокирован с нейтральным сообщением",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "После разблокировки вход возможен",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ переходов состояний"
+   ],
+   "priority": "critical",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-54",
+   "suite_id": "S6",
+   "title": "Все изменения прав логируются с инициатором, объектом и причиной",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-55"
+   ],
+   "source_quote": "Система ДОЛЖНА логировать все изменения прав с указанием инициатора, объекта и причины",
+   "preconditions": [
+    "Выполнены назначение и снятие роли"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Получить журнал аудита за период операций"
+    },
+    {
+     "order": 2,
+     "action": "Проверить записи изменений прав"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Каждая запись содержит инициатора, объект, действие и причину",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Записи соответствуют фактическим изменениям ролей",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-55",
+   "suite_id": "S7",
+   "title": "События входа (успех и неудача), выхода и смены пароля логируются",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-60"
+   ],
+   "source_quote": "Система ДОЛЖНА логировать события: вход (успех/неудача), выход, сброс/смена пароля, изменения MFA, изменение ролей, блокировки, отзыв сессий",
+   "preconditions": [
+    "Доступен журнал аудита"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить успешный вход, неудачный вход, выход и смену пароля"
+    },
+    {
+     "order": 2,
+     "action": "Проверить журнал"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Каждое событие присутствует в журнале с результатом (success/failure)",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "События изменения MFA, ролей, блокировок и отзыва сессий также логируются",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-56",
+   "suite_id": "S7",
+   "title": "Запись аудита содержит обязательные поля",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-61"
+   ],
+   "source_quote": "Записи аудита ДОЛЖНЫ содержать: timestamp (UTC), actor, action, object, IP, user-agent, result, correlation-id",
+   "preconditions": [
+    "В журнале есть события входа и изменения ролей"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Открыть запись события"
+    },
+    {
+     "order": 2,
+     "action": "Проверить набор полей"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Присутствуют timestamp (UTC), actor, action, object, IP, user-agent, result, correlation-id",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "correlation-id совпадает с идентификатором в ответе API",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-57",
+   "suite_id": "S7",
+   "title": "Журналы аудита защищены от изменения и хранятся не менее года",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-62"
+   ],
+   "source_quote": "Журналы аудита ДОЛЖНЫ быть защищены от изменения и храниться ≥ 1 года (или по политике)",
+   "preconditions": [
+    "Доступ к хранилищу журналов и настройкам retention"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Попробовать изменить/удалить запись штатными средствами"
+    },
+    {
+     "order": 2,
+     "action": "Проверить настройку retention"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Изменение и удаление записей недоступны; обнаруживается попытка модификации",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Срок хранения ≥ 1 года",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-58",
+   "suite_id": "S7",
+   "title": "В логах отсутствуют пароли, токены, MFA- и recovery-коды",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-63",
+    "AC-08"
+   ],
+   "source_quote": "Система ДОЛЖНА исключать попадание секретов (пароли, токены, коды) в логи",
+   "preconditions": [
+    "Выполнены все сценарии аутентификации, включая MFA и recovery-коды"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Собрать логи приложения, access-логи и трейсы"
+    },
+    {
+     "order": 2,
+     "action": "Выполнить поиск секретов и PII"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "В логах отсутствуют пароли, токены, MFA-коды и recovery-коды",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "PII маскирована согласно NFR-S06",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "critical",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-59",
+   "suite_id": "S7",
+   "title": "Метрики входов, неудач, блокировок и задержек доступны",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-64"
+   ],
+   "source_quote": "Система СЛЕДУЕТ предоставлять метрики: доля успешных входов, число неудач, блокировки, задержки",
+   "preconditions": [
+    "Настроен сбор метрик"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить серию успешных и неуспешных входов"
+    },
+    {
+     "order": 2,
+     "action": "Сверить значения метрик с событиями аудита"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Метрики доли успешных входов, числа неудач, блокировок и задержек доступны",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Значения согласованы с журналом аудита за тот же период",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-60",
+   "suite_id": "S8",
+   "title": "Вход через SSO создаёт сессию и выдаёт токены",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-15",
+    "UC-05"
+   ],
+   "source_quote": "Система СЛЕДУЕТ поддерживать вход через SSO (OIDC: authorization code + PKCE; SAML 2.0)",
+   "preconditions": [
+    "Настроен тестовый OIDC-провайдер",
+    "Существует связанный аккаунт"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить GET /v1/auth/sso/authorize"
+    },
+    {
+     "order": 2,
+     "action": "Завершить вход у IdP"
+    },
+    {
+     "order": 3,
+     "action": "Обработать POST /v1/auth/sso/callback"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "authorize возвращает 302 на IdP с state и PKCE",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "callback возвращает 200 с access и refresh токенами, сессия создана",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Событие SSO-входа записано в аудит",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ переходов состояний"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-61",
+   "suite_id": "S8",
+   "title": "Неверный state или PKCE при SSO-входе отклоняется",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "FR-15"
+   ],
+   "source_quote": "Система СЛЕДУЕТ поддерживать вход через SSO (OIDC: authorization code + PKCE; SAML 2.0)",
+   "preconditions": [
+    "Инициирован SSO-вход"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить callback с подменённым state"
+    },
+    {
+     "order": 2,
+     "action": "Выполнить callback с неверным code_verifier"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Оба запроса отклоняются с 400 AUTH_SSO_STATE_INVALID",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Сессия не создаётся",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-62",
+   "suite_id": "S8",
+   "title": "При недоступности IdP вход по паролю остаётся доступным",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-P04"
+   ],
+   "source_quote": "Деградация при отказе IdP: вход по паролю остаётся доступным для web-клиента и мобильных приложений; для API-клиентов с аутентификацией только через OIDC fallback не требуется.",
+   "preconditions": [
+    "Тестовый IdP отключён",
+    "Аккаунт с паролем существует"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить SSO-вход"
+    },
+    {
+     "order": 2,
+     "action": "Выполнить вход по паролю через web-клиент"
+    },
+    {
+     "order": 3,
+     "action": "Выполнить вход по паролю через мобильный клиент"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "SSO возвращает 503 AUTH_SSO_PROVIDER_UNAVAILABLE",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Вход по паролю для web и mobile успешен",
+     "step_order": null
+    },
+    {
+     "order": 3,
+     "expected": "Для API-клиентов с аутентификацией только через OIDC fallback не требуется",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Таблица решений"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-63",
+   "suite_id": "S8",
+   "title": "Мобильный клиент использует OAuth 2.1/OIDC с PKCE и не хранит пароль",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-C04"
+   ],
+   "source_quote": "Мобильные клиенты — через стандартные OAuth 2.1/OIDC-потоки (PKCE), без хранения пароля на устройстве",
+   "preconditions": [
+    "Собран мобильный клиент тестовой сборки"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Пройти вход на устройстве"
+    },
+    {
+     "order": 2,
+     "action": "Проверить параметры authorize-запроса"
+    },
+    {
+     "order": 3,
+     "action": "Проверить локальное хранилище устройства"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Используется authorization code + PKCE",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Пароль не сохраняется на устройстве; хранятся только токены в Keychain/Keystore",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-64",
+   "suite_id": "S9",
+   "title": "Проверки OWASP Top 10 для эндпоинтов аутентификации",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-S02"
+   ],
+   "source_quote": "Защита от OWASP Top 10: injection, broken auth, XSS, CSRF, SSRF, IDOR",
+   "preconditions": [
+    "Доступен тестовый стенд и сканер безопасности"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить сканирование DAST по эндпоинтам §9"
+    },
+    {
+     "order": 2,
+     "action": "Проверить injection, XSS, CSRF, SSRF, IDOR вручную"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Не обнаружено воспроизводимых уязвимостей категорий OWASP Top 10",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Найденные замечания не подтверждаются как эксплуатируемые",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности",
+    "Таблица решений"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-65",
+   "suite_id": "S9",
+   "title": "Ключи подписи хранятся в KMS и ротируются не реже 90 дней",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-S05"
+   ],
+   "source_quote": "Шифрование секретов и ключей подписи в KMS/секрет-хранилище; ротация ключей ≤ 90 дней",
+   "preconditions": [
+    "Доступ к конфигурации KMS и журналу ротации"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Проверить место хранения ключей подписи"
+    },
+    {
+     "order": 2,
+     "action": "Проверить историю ротации ключей"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Ключи хранятся в KMS/секрет-хранилище, не в коде и не в конфигурации приложения",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Интервал ротации ≤ 90 дней подтверждён журналом",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-66",
+   "suite_id": "S9",
+   "title": "PII шифруется at rest и маскируется в логах",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-S06"
+   ],
+   "source_quote": "Хранение PII — шифрование at rest (AES-256) и маскирование в логах",
+   "preconditions": [
+    "В БД есть записи с PII, сформированы логи"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Проверить данные на диске/в бэкапе"
+    },
+    {
+     "order": 2,
+     "action": "Проверить отображение PII в логах"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "PII зашифрована (AES-256) at rest",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "В логах PII маскирована (email, телефон, IP по политике)",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-67",
+   "suite_id": "S9",
+   "title": "Ответы не позволяют определить существование пользователя по времени",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-S08"
+   ],
+   "source_quote": "Защита от timing-атак и user enumeration во всех ответах",
+   "preconditions": [
+    "Подготовлены существующий и несуществующий аккаунты"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить по 100 запросов входа для существующего и несуществующего пользователя"
+    },
+    {
+     "order": 2,
+     "action": "Сравнить распределения времени ответа"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Средние и квантили времени ответа статистически не различаются",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Тело и статус ответов идентичны",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений",
+    "Попарное тестирование"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-68",
+   "suite_id": "S9",
+   "title": "Соединения по TLS 1.0/1.1 отклоняются, TLS 1.2+ принимается",
+   "type": "negative",
+   "automation": "manual",
+   "requirement_refs": [
+    "BR-05"
+   ],
+   "source_quote": "Все взаимодействия — только по HTTPS/TLS 1.2+ (предпочтительно 1.3)",
+   "preconditions": [
+    "Сервис доступен по HTTPS"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Установить соединение с TLS 1.0"
+    },
+    {
+     "order": 2,
+     "action": "Установить соединение с TLS 1.1"
+    },
+    {
+     "order": 3,
+     "action": "Установить соединение с TLS 1.2 и 1.3"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "TLS 1.0 и 1.1 отклоняются на этапе handshake",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "TLS 1.2 и 1.3 работают",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-69",
+   "suite_id": "S10",
+   "title": "Границы задержек API входа: p95 ≤ 300 мс, p99 ≤ 800 мс",
+   "type": "boundary",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-P01"
+   ],
+   "source_quote": "p95 времени ответа API входа ≤ 300 мс, p99 ≤ 800 мс (без учёта внешнего IdP)",
+   "preconditions": [
+    "Нагрузочный стенд, профиль нагрузки согласован (Q-18)"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить нагрузочный тест входа на согласованном профиле"
+    },
+    {
+     "order": 2,
+     "action": "Снять p95 и p99"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "p95 ≤ 300 мс",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "p99 ≤ 800 мс (без учёта времени внешнего IdP)",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-70",
+   "suite_id": "S10",
+   "title": "Проверка токена укладывается в 20 мс p95",
+   "type": "boundary",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-P02"
+   ],
+   "source_quote": "Проверка токена ≤ 20 мс p95 (кэширование ключей/сессий)",
+   "preconditions": [
+    "Включено кэширование ключей и сессий"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить 1000 запросов с валидным токеном"
+    },
+    {
+     "order": 2,
+     "action": "Снять p95 времени проверки"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "p95 проверки токена ≤ 20 мс",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Кэш ключей работает, запросы к KMS не выполняются на каждый вызов",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-71",
+   "suite_id": "S10",
+   "title": "Кластер выдерживает не менее 1000 запросов в секунду",
+   "type": "boundary",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-P03"
+   ],
+   "source_quote": "Пропускная способность ≥ 1000 запросов/с на кластер при горизонтальном масштабировании",
+   "preconditions": [
+    "Кластер развёрнут в конфигурации горизонтального масштабирования"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Подать нагрузку 1000 запросов/с",
+     "test_data": "1000 rps"
+    },
+    {
+     "order": 2,
+     "action": "Подать нагрузку 1100 запросов/с",
+     "test_data": "1100 rps"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "На 1000 rps доля ошибок не превышает согласованный порог, задержки в пределах NFR-P01",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Кластер масштабируется без потери обслуживания",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Анализ граничных значений"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-72",
+   "suite_id": "S10",
+   "title": "Восстановление после сбоя: RTO ≤ 1 ч, RPO ≤ 5 мин",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-A02"
+   ],
+   "source_quote": "RTO ≤ 1 ч, RPO ≤ 5 мин для данных учётных записей",
+   "preconditions": [
+    "Подготовлен план восстановления и резервные копии"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Имитировать отказ хранилища данных учётных записей"
+    },
+    {
+     "order": 2,
+     "action": "Выполнить восстановление и замерить RTO/RPO"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Сервис восстановлен не позднее 1 часа",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Потеря данных учётных записей не превышает 5 минут",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-73",
+   "suite_id": "S10",
+   "title": "Отказ одного узла не прерывает обслуживание (N+1)",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-A03"
+   ],
+   "source_quote": "Отказ одного узла не прерывает обслуживание (N+1)",
+   "preconditions": [
+    "Кластер из N+1 узлов под нагрузкой"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Отключить один узел во время нагрузки"
+    },
+    {
+     "order": 2,
+     "action": "Продолжить подачу запросов"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Обслуживание не прерывается, ошибки не растут",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Оставшиеся узлы принимают нагрузку",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-74",
+   "suite_id": "S10",
+   "title": "Доступность сервиса аутентификации не ниже 99.9% в месяц",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-A01"
+   ],
+   "source_quote": "Доступность сервиса аутентификации ≥ 99.9% в месяц",
+   "preconditions": [
+    "Настроен мониторинг доступности и методика расчёта (Q-19)"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Снять отчёт доступности за расчётный месяц"
+    },
+    {
+     "order": 2,
+     "action": "Проверить учёт плановых и аварийных недоступностей"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Доступность ≥ 99.9% за месяц",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Методика расчёта зафиксирована и воспроизводима",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "high",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-75",
+   "suite_id": "S11",
+   "title": "Экраны аутентификации работают в последних двух версиях поддерживаемых браузеров",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-C01"
+   ],
+   "source_quote": "Поддержка браузеров: последние 2 версии Chrome, Safari, Firefox, Edge",
+   "preconditions": [
+    "Доступны последние 2 версии Chrome, Safari, Firefox, Edge"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Пройти вход, регистрацию и MFA в каждом браузере"
+    },
+    {
+     "order": 2,
+     "action": "Проверить отображение ошибок и layout"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Все сценарии выполняются без ошибок в каждом браузере",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Отображение и поведение соответствуют ожидаемому",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Попарное тестирование"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-76",
+   "suite_id": "S11",
+   "title": "Интерфейс и письма локализованы на RU и EN с корректными форматами",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-C02"
+   ],
+   "source_quote": "Локализация интерфейса и писем (RU/EN минимум), корректные форматы и таймзоны",
+   "preconditions": [
+    "Переключатель языка доступен"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Переключить язык на RU и EN"
+    },
+    {
+     "order": 2,
+     "action": "Проверить письма и форматы даты/времени"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Все тексты экранов и писем локализованы на выбранный язык",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Форматы дат/чисел и таймзоны корректны; отсутствуют непереведённые строки",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности",
+    "Попарное тестирование"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  },
+  {
+   "test_case_id": "TC-77",
+   "suite_id": "S11",
+   "title": "Экраны входа и MFA соответствуют WCAG 2.1 AA",
+   "type": "positive",
+   "automation": "manual",
+   "requirement_refs": [
+    "NFR-C03"
+   ],
+   "source_quote": "Доступность UI по WCAG 2.1 AA",
+   "preconditions": [
+    "Доступен инструмент аудита доступности"
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "action": "Выполнить аудит экранов входа, MFA и ошибок"
+    },
+    {
+     "order": 2,
+     "action": "Проверить навигацию с клавиатуры и скринридером"
+    }
+   ],
+   "expected_results": [
+    {
+     "order": 1,
+     "expected": "Не выявлено нарушений уровня A/AA",
+     "step_order": null
+    },
+    {
+     "order": 2,
+     "expected": "Все элементы доступны с клавиатуры и имеют корректные подписи",
+     "step_order": null
+    }
+   ],
+   "techniques": [
+    "Классы эквивалентности"
+   ],
+   "priority": "medium",
+   "priority_reason": null
+  }
+ ]
+}

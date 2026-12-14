@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qai07.local/schemas/requirements-schema.json",
+  "title": "Requirements artifact (artifacts/<run_id>/requirements.json)",
+  "description": "Структурированное представление требований из Confluence со ссылкой на первоисточник. Хранится в директории запуска artifacts/<run_id>/, имя файла фиксировано.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source",
+    "functionalRequirements"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "#/$defs/schemaVersion"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "documentMeta": {
+      "type": "array",
+      "description": "Пары [параметр, значение] из шапки документа",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "useCases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/useCase"
+      }
+    },
+    "functionalRequirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/keyedRequirement"
+      }
+    },
+    "businessRules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/keyedRequirement"
+      }
+    },
+    "nonFunctionalRequirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/keyedRequirement"
+      }
+    },
+    "acceptanceCriteria": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/acceptanceCriterion"
+      }
+    },
+    "apiEndpoints": {
+      "$ref": "#/$defs/stringMatrix"
+    },
+    "errorCodes": {
+      "$ref": "#/$defs/stringMatrix"
+    },
+    "sections": {
+      "type": "array",
+      "description": "Полное представление страницы в порядке документа (без потери текста)",
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+$",
+      "description": "Идентификатор запуска агента; совпадает с именем директории artifacts/<run_id>/"
+    }
+  },
+  "$defs": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "confluencePageId",
+        "title",
+        "url"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "confluencePageId": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "spaceKey": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "storageVersion": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "createdAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastUpdatedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retrievedAt": {
+          "type": "string"
+        }
+      }
+    },
+    "keyedRequirement": {
+      "type": "object",
+      "required": [
+        "id",
+        "fields",
+        "section"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)+$"
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "useCase": {
+      "type": "object",
+      "required": [
+        "id",
+        "fields"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^UC-[0-9]+$"
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "[сценарий, актор, результат]",
+          "items": {
+            "type": "string"
+          }
+        },
+        "section": {
+          "type": "string"
+        }
+      }
+    },
+    "acceptanceCriterion": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "steps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^AC-[0-9]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "stringMatrix": {
+      "type": "array",
+      "description": "Таблица как массив строк; первая строка — заголовок",
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": [
+        "heading",
+        "level",
+        "content"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "heading": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "paragraph",
+            "list",
+            "table"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "ordered": {
+          "type": "boolean"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "$ref": "#/$defs/stringMatrix"
+        }
+      }
+    }
+  }
+}

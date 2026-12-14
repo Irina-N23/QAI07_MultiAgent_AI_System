@@ -1,0 +1,4 @@
+#backup/
+#artifacts/
+node_modules/
+.env

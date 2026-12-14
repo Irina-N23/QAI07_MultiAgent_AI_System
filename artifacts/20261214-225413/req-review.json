@@ -1,0 +1,2622 @@
+{
+ "schema_version": "1.0",
+ "artifact_type": "requirements-review",
+ "run_id": "20261214-225413",
+ "source": {
+  "confluencePageId": "688129",
+  "title": "AUTH-001 | Требования к модулю авторизации пользователей",
+  "url": "https://qai07.atlassian.net/wiki/spaces/~712020a5cc6354c1ff45f880bf0d4eada53d9a/pages/688129/AUTH-001",
+  "storageVersion": 4,
+  "reviewedRequirementArtifact": "artifacts/20261214-225413/requirements.json"
+ },
+ "generated_at": "2026-12-15T01:05:00Z",
+ "schema_note": "Critic-проход, review_round=2. База — artifacts/20261214-225413/requirements.json (документ AUTH-001, версия 1.3, 98 требований) и ревью раунда 1. Применены 8 решений пользователя (Q-01…Q-08, decided_at=2026-12-15T01:00:00Z), противоречия C-01…C-08 переведены в status=resolved. Readiness пересчитан: понижение до needs_clarification/blocked сохраняется только там, где из текста требования нельзя вывести проверяемое ожидаемое поведение (нет параметров/порогов/контракта) либо есть неразрешённый конфликт; смежные неоднозначности, пробелы и риски отражены в issue_refs и readiness не понижают. Вопросы Q-09…Q-26 остаются открытыми. Количественные NFR не проверялись на соответствие — проверялась только полнота и однозначность формулировок.",
+ "review_round": 2,
+ "supersedes": "artifacts/20261214-225413/req-review.json#review_round=1 (резервная копия: backup/20261214-225413/req-review.round1.20261214T230042Z.json)",
+ "summary": {
+  "total_requirements": 98,
+  "ready": 70,
+  "needs_clarification": 28,
+  "blocked": 0,
+  "by_kind": {
+   "FR": {
+    "total": 47,
+    "ready": 35,
+    "needs_clarification": 12,
+    "blocked": 0
+   },
+   "BR": {
+    "total": 10,
+    "ready": 7,
+    "needs_clarification": 3,
+    "blocked": 0
+   },
+   "NFR": {
+    "total": 21,
+    "ready": 13,
+    "needs_clarification": 8,
+    "blocked": 0
+   },
+   "UC": {
+    "total": 12,
+    "ready": 8,
+    "needs_clarification": 4,
+    "blocked": 0
+   },
+   "AC": {
+    "total": 8,
+    "ready": 7,
+    "needs_clarification": 1,
+    "blocked": 0
+   }
+  },
+  "contradictions": 8,
+  "contradictions_resolved": 8,
+  "contradictions_open": 0,
+  "ambiguities": 35,
+  "ambiguities_resolved": 3,
+  "completeness_gaps": 19,
+  "risks": 13,
+  "open_questions": 26,
+  "open_questions_answered": 8,
+  "open_questions_open": 18,
+  "decisions": 8,
+  "removed": 0,
+  "testability_excluded": 0,
+  "notes": "Раунд 2: 8 противоречий разрешены решениями пользователя, blocked=0. Оставшиеся needs_clarification (28) — требования без проверяемого контракта/параметров: FR-06, FR-15, FR-34, FR-42, FR-43, FR-45, FR-50, FR-54, FR-55, FR-62, FR-64, FR-65, BR-01, BR-07, BR-08, NFR-S03, NFR-S06, NFR-S08, NFR-A01, NFR-A02, NFR-C01, NFR-V02, NFR-V03, UC-05, UC-08, UC-09, UC-12, AC-02. Требования FR-24, NFR-S01, NFR-S10, NFR-V01, NFR-V04 исключены из документа версией 1.3 (§17) и в состав 98 требований не входят. Новые пробелы G-17, G-18, G-19 порождены решениями Q-03, Q-01, Q-02."
+ },
+ "requirements": [
+  {
+   "requirement_id": "FR-01",
+   "kind": "FR",
+   "section": "6.1. Регистрация и активация",
+   "title": "Регистрация по email с подтверждением",
+   "text": "Система ДОЛЖНА предоставлять регистрацию по email и паролю с обязательным подтверждением email",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "G-05"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-02",
+   "kind": "FR",
+   "section": "6.1. Регистрация и активация",
+   "title": "Уникальность и нормализация email",
+   "text": "Система ДОЛЖНА проверять уникальность email и нормализовать его (trim, lowercase домена)",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "A-01"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-03",
+   "kind": "FR",
+   "section": "6.1. Регистрация и активация",
+   "title": "Нейтральный ответ при регистрации на существующий email",
+   "text": "Система ДОЛЖНА отклонять регистрацию на уже существующий email без раскрытия факта существования аккаунта (нейтральный ответ)",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "C-03",
+    "R-01",
+    "G-17"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-04",
+   "kind": "FR",
+   "section": "6.1. Регистрация и активация",
+   "title": "Одноразовая ссылка/код подтверждения email",
+   "text": "Письмо подтверждения ДОЛЖНО содержать одноразовую ссылку/код со сроком жизни ≤ 24 ч (по умолчанию 1 ч)",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-05",
+   "kind": "FR",
+   "section": "6.1. Регистрация и активация",
+   "title": "Ограничение частоты отправки писем",
+   "text": "Система ДОЛЖНА ограничивать частоту отправки писем (не более 3 в час на адрес)",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "A-34",
+    "G-16",
+    "R-10"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-06",
+   "kind": "FR",
+   "section": "6.1. Регистрация и активация",
+   "title": "Регистрация через внешних провайдеров (OIDC)",
+   "text": "Система МОЖЕТ поддерживать регистрацию через внешних провайдеров (OIDC) с привязкой к существующему аккаунту по подтверждённому email",
+   "priority": "Could",
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-02"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "FR-07",
+   "kind": "FR",
+   "section": "6.1. Регистрация и активация",
+   "title": "Отложенная активация и удаление неподтверждённых аккаунтов",
+   "text": "Система СЛЕДУЕТ позволять отложенную активацию с удалением неподтверждённых аккаунтов через заданный период (по умолчанию 7 дней)",
+   "priority": "Should",
+   "readiness": "ready",
+   "issue_refs": [
+    "A-03",
+    "R-10"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-10",
+   "kind": "FR",
+   "section": "6.2. Аутентификация",
+   "title": "Аутентификация по email/логину и паролю",
+   "text": "Система ДОЛЖНА аутентифицировать по email/логину и паролю",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "A-04",
+    "G-01"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-11",
+   "kind": "FR",
+   "section": "6.2. Аутентификация",
+   "title": "Хеширование паролей",
+   "text": "Система ДОЛЖНА хранить пароли только в виде стойкого хеша (Argon2id, параметры по OWASP; резерв — bcrypt cost ≥ 12) с уникальной солью",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "A-05",
+    "R-09"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-12",
+   "kind": "FR",
+   "section": "6.2. Аутентификация",
+   "title": "Сравнение паролей за постоянное время",
+   "text": "Система ДОЛЖНА сравнивать пароли за постоянное время (constant-time)",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-13",
+   "kind": "FR",
+   "section": "6.2. Аутентификация",
+   "title": "MFA: TOTP, recovery-коды, WebAuthn",
+   "text": "Система ДОЛЖНА поддерживать MFA: TOTP (RFC 6238) и recovery-коды (≥ 10 одноразовых); СЛЕДУЕТ поддерживать WebAuthn/Passkeys.",
+   "priority": "Must (TOTP, коды), Should (WebAuthn)",
+   "readiness": "ready",
+   "issue_refs": [
+    "A-06"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-14",
+   "kind": "FR",
+   "section": "6.2. Аутентификация",
+   "title": "MFA для административных ролей",
+   "text": "Система ДОЛЖНА требовать MFA для административных ролей",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "A-07",
+    "R-04"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-15",
+   "kind": "FR",
+   "section": "6.2. Аутентификация",
+   "title": "Вход через SSO (OIDC/SAML)",
+   "text": "Система СЛЕДУЕТ поддерживать вход через SSO (OIDC: authorization code + PKCE; SAML 2.0)",
+   "priority": "Should",
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "R-11"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "FR-16",
+   "kind": "FR",
+   "section": "6.2. Аутентификация",
+   "title": "Защита от автоматизированного подбора",
+   "text": "Система ДОЛЖНА применять защиту от автоматизированного подбора: rate limiting, прогрессивные задержки, CAPTCHA после 5 неудачных попыток за 15 минут и временная блокировка после 10 (BR-03).",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "A-08",
+    "A-11",
+    "G-13",
+    "Q-09"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-17",
+   "kind": "FR",
+   "section": "6.2. Аутентификация",
+   "title": "Одинаковые ответы для неверного пароля и отсутствующего пользователя",
+   "text": "Система ДОЛЖНА возвращать одинаковые по смыслу и времени ответы для «неверный пароль» и «нет такого пользователя»",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "A-09",
+    "R-01"
+   ],
+   "excluded_reason": null,
+   "testability": {
+    "manual": true,
+    "automated": true,
+    "note": "Нейтральность формулировок — экспертная проверка; сравнение времени — автотест, допуск не задан (A-09)."
+   }
+  },
+  {
+   "requirement_id": "FR-18",
+   "kind": "FR",
+   "section": "6.2. Аутентификация",
+   "title": "«Запомнить устройство» для MFA",
+   "text": "Система СЛЕДУЕТ поддерживать «запомнить устройство» для MFA с явным сроком и возможностью отзыва",
+   "priority": "Should",
+   "readiness": "ready",
+   "issue_refs": [
+    "C-04",
+    "A-10",
+    "Q-04"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-19",
+   "kind": "FR",
+   "section": "6.2. Аутентификация",
+   "title": "Блокировка входа для заблокированных/деактивированных аккаунтов",
+   "text": "Система ДОЛЖНА блокировать вход для заблокированных/деактивированных аккаунтов с нейтральным сообщением",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "A-11",
+    "A-19"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-20",
+   "kind": "FR",
+   "section": "6.3. Сессии и токены",
+   "title": "Выдача access и refresh токенов",
+   "text": "Система ДОЛЖНА выдавать access token (JWT, срок ≤ 15 мин) и refresh token (срок ≤ 30 дней)",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "A-12",
+    "A-35"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-21",
+   "kind": "FR",
+   "section": "6.3. Сессии и токены",
+   "title": "Ротация refresh token и отзыв семейства",
+   "text": "Refresh token ДОЛЖЕН быть ротируемым (rotation) с обнаружением повторного использования и отзывом семейства токенов",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "C-02",
+    "G-02",
+    "R-02",
+    "G-19"
+   ],
+   "excluded_reason": null,
+   "testability": {
+    "manual": null,
+    "automated": true,
+    "note": "Сценарий повторного использования реализуем в автотесте при наличии модели семейства токенов (G-02)."
+   }
+  },
+  {
+   "requirement_id": "FR-22",
+   "kind": "FR",
+   "section": "6.3. Сессии и токены",
+   "title": "Отзыв сессий",
+   "text": "Система ДОЛЖНА поддерживать отзыв сессий: пользователем (все/конкретная), администратором, при смене/сбросе пароля",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "C-05",
+    "R-08",
+    "Q-05"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-23",
+   "kind": "FR",
+   "section": "6.3. Сессии и токены",
+   "title": "Idle-timeout и absolute-timeout",
+   "text": "Система ДОЛЖНА применять idle-timeout (по умолчанию 30 мин для админ-интерфейса, 7 дней для обычного) и absolute-timeout (≤ 12 ч для админ-интерфейса). Absolute-timeout применяется только к админ-интерфейсу; для обычных пользовательских сессий absolute-timeout не применяется.",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "A-12",
+    "G-12"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-25",
+   "kind": "FR",
+   "section": "6.3. Сессии и токены",
+   "title": "Безопасные cookie",
+   "text": "Система ДОЛЖНА поддерживать безопасные cookie: HttpOnly, Secure, SameSite=Lax/Strict, префикс __Host-",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "A-13",
+    "G-12"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-26",
+   "kind": "FR",
+   "section": "6.3. Сессии и токены",
+   "title": "Ограничение CORS доверенными origin",
+   "text": "CORS ДОЛЖЕН быть ограничен списком доверенных origin",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "G-07"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-27",
+   "kind": "FR",
+   "section": "6.3. Сессии и токены",
+   "title": "Принудительный выход со всех устройств",
+   "text": "Система СЛЕДУЕТ поддерживать принудительный выход со всех устройств",
+   "priority": "Should",
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-30",
+   "kind": "FR",
+   "section": "6.4. Восстановление доступа",
+   "title": "Сброс пароля по одноразовой ссылке",
+   "text": "Система ДОЛЖНА предоставлять сброс пароля по одноразовой ссылке со сроком ≤ 60 мин и одноразовым использованием",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-31",
+   "kind": "FR",
+   "section": "6.4. Восстановление доступа",
+   "title": "Нейтральный ответ на запрос сброса пароля",
+   "text": "Ответ на запрос сброса ДОЛЖЕН быть нейтральным независимо от существования аккаунта",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-32",
+   "kind": "FR",
+   "section": "6.4. Восстановление доступа",
+   "title": "Отзыв всех сессий после сброса пароля",
+   "text": "После успешного сброса пароля все активные сессии ДОЛЖНЫ быть отозваны",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-33",
+   "kind": "FR",
+   "section": "6.4. Восстановление доступа",
+   "title": "Уведомления о смене пароля/email и новых входах",
+   "text": "Система СЛЕДУЕТ уведомлять пользователя о смене пароля/email и о новых входах с новых устройств",
+   "priority": "Should",
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-34",
+   "kind": "FR",
+   "section": "6.4. Восстановление доступа",
+   "title": "Восстановление доступа при утрате MFA",
+   "text": "Восстановление доступа при утрате MFA ДОЛЖНО выполняться по регламенту (recovery-коды или процедура поддержки с идентификацией)",
+   "priority": "Must",
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-14",
+    "G-09",
+    "R-03"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "FR-40",
+   "kind": "FR",
+   "section": "6.5. Профиль и учётные данные",
+   "title": "Смена пароля с подтверждением текущего",
+   "text": "Пользователь ДОЛЖЕН иметь возможность изменить пароль с подтверждением текущего",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-41",
+   "kind": "FR",
+   "section": "6.5. Профиль и учётные данные",
+   "title": "Смена email с подтверждением",
+   "text": "Пользователь ДОЛЖЕН иметь возможность изменить email с подтверждением нового адреса",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "C-01",
+    "G-18"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-42",
+   "kind": "FR",
+   "section": "6.5. Профиль и учётные данные",
+   "title": "Проверка паролей по списку скомпрометированных",
+   "text": "Система СЛЕДУЕТ проверять новые пароли по списку скомпрометированных (Have I Been Pwned / внутренний список)",
+   "priority": "Should",
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-15",
+    "R-13"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "FR-43",
+   "kind": "FR",
+   "section": "6.5. Профиль и учётные данные",
+   "title": "Запрет повторного использования паролей",
+   "text": "Система СЛЕДУЕТ запрещать повторное использование последних N паролей (N ≥ 5)",
+   "priority": "Should",
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-16"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "FR-44",
+   "kind": "FR",
+   "section": "6.5. Профиль и учётные данные",
+   "title": "Отсутствие принудительной периодической смены пароля",
+   "text": "Система НЕ ДОЛЖНА требовать принудительной периодической смены пароля без признаков компрометации",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-45",
+   "kind": "FR",
+   "section": "6.5. Профиль и учётные данные",
+   "title": "Просмотр и отзыв активных сессий пользователя",
+   "text": "Пользователь СЛЕДУЕТ видеть список активных сессий (устройство, время, геолокация) и отзывать их",
+   "priority": "Should",
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "G-03"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "FR-50",
+   "kind": "FR",
+   "section": "6.6. Авторизация и администрирование",
+   "title": "RBAC с проверкой прав на защищённых эндпоинтах",
+   "text": "Система ДОЛЖНА реализовывать RBAC с проверкой прав на каждом защищённом эндпоинте (deny-by-default)",
+   "priority": "Must",
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-17",
+    "G-11"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "FR-51",
+   "kind": "FR",
+   "section": "6.6. Авторизация и администрирование",
+   "title": "Серверная проверка прав",
+   "text": "Права ДОЛЖНЫ проверяться на сервере; UI-скрытие элементов не является мерой контроля",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-52",
+   "kind": "FR",
+   "section": "6.6. Авторизация и администрирование",
+   "title": "Назначение и снятие ролей с аудитом",
+   "text": "Администратор ДОЛЖЕН назначать/снимать роли с обязательным аудитом и запретом самоповышения прав",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "C-06",
+    "A-18",
+    "G-04",
+    "R-04",
+    "Q-06"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-53",
+   "kind": "FR",
+   "section": "6.6. Авторизация и администрирование",
+   "title": "Блокировка/разблокировка и деактивация аккаунтов",
+   "text": "Система ДОЛЖНА поддерживать блокировку/разблокировку и деактивацию аккаунтов",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "A-19"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-54",
+   "kind": "FR",
+   "section": "6.6. Авторизация и администрирование",
+   "title": "Сервисные учётные записи",
+   "text": "Система СЛЕДУЕТ поддерживать сервисные учётные записи с ограниченными scope и ротацией секретов",
+   "priority": "Should",
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-17",
+    "G-11"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "FR-55",
+   "kind": "FR",
+   "section": "6.6. Авторизация и администрирование",
+   "title": "Логирование изменений прав",
+   "text": "Система ДОЛЖНА логировать все изменения прав с указанием инициатора, объекта и причины",
+   "priority": "Must",
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-20",
+    "G-04"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "FR-60",
+   "kind": "FR",
+   "section": "6.7. Аудит и наблюдаемость",
+   "title": "Логирование событий безопасности",
+   "text": "Система ДОЛЖНА логировать события: вход (успех/неудача), выход, сброс/смена пароля, изменения MFA, изменение ролей, блокировки, отзыв сессий",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [
+    "G-15",
+    "Q-24"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-61",
+   "kind": "FR",
+   "section": "6.7. Аудит и наблюдаемость",
+   "title": "Состав записи аудита",
+   "text": "Записи аудита ДОЛЖНЫ содержать: timestamp (UTC), actor, action, object, IP, user-agent, result, correlation-id",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-62",
+   "kind": "FR",
+   "section": "6.7. Аудит и наблюдаемость",
+   "title": "Защита и срок хранения журналов аудита",
+   "text": "Журналы аудита ДОЛЖНЫ быть защищены от изменения и храниться ≥ 1 года (или по политике)",
+   "priority": "Must",
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-21",
+    "G-08",
+    "R-12"
+   ],
+   "excluded_reason": "clarification_required",
+   "testability": {
+    "manual": true,
+    "automated": false,
+    "note": "Проверка неизменяемости требует доступа к инфраструктуре аудита (G-08, C-08)."
+   }
+  },
+  {
+   "requirement_id": "FR-63",
+   "kind": "FR",
+   "section": "6.7. Аудит и наблюдаемость",
+   "title": "Исключение секретов из логов",
+   "text": "Система ДОЛЖНА исключать попадание секретов (пароли, токены, коды) в логи",
+   "priority": "Must",
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "FR-64",
+   "kind": "FR",
+   "section": "6.7. Аудит и наблюдаемость",
+   "title": "Метрики аутентификации",
+   "text": "Система СЛЕДУЕТ предоставлять метрики: доля успешных входов, число неудач, блокировки, задержки",
+   "priority": "Should",
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-22"
+   ],
+   "excluded_reason": "clarification_required",
+   "testability": {
+    "manual": null,
+    "automated": null,
+    "note": "Пороговые значения не заданы (A-22)."
+   }
+  },
+  {
+   "requirement_id": "FR-65",
+   "kind": "FR",
+   "section": "6.7. Аудит и наблюдаемость",
+   "title": "Алерты по аномалиям",
+   "text": "Система СЛЕДУЕТ поддерживать алерты по аномалиям (всплеск неудачных входов, mass-отзыв сессий)",
+   "priority": "Should",
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-22"
+   ],
+   "excluded_reason": "clarification_required",
+   "testability": {
+    "manual": null,
+    "automated": null,
+    "note": "Определение «аномалии» не задано (A-22)."
+   }
+  },
+  {
+   "requirement_id": "BR-01",
+   "kind": "BR",
+   "section": "7. Бизнес-правила",
+   "title": "Политика паролей",
+   "text": "Пароль: минимум 8 символов; максимальная длина не менее 64 символов, допускаются все печатные символы и Unicode; без обязательных классов символов.",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-23",
+    "R-09"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "BR-02",
+   "kind": "BR",
+   "section": "7. Бизнес-правила",
+   "title": "Запрет слабых паролей и совпадения с email/логином",
+   "text": "Пароль не ДОЛЖЕН совпадать с email/логином и входить в топ-список слабых паролей",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [
+    "A-04",
+    "A-24",
+    "G-01"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "BR-03",
+   "kind": "BR",
+   "section": "7. Бизнес-правила",
+   "title": "Блокировка после неудачных попыток входа",
+   "text": "После 5 неудачных попыток за 15 минут — прогрессивная задержка и CAPTCHA; после 10 — временная блокировка на 15 минут (без постоянной блокировки аккаунта)",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [
+    "A-08",
+    "G-13"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "BR-04",
+   "kind": "BR",
+   "section": "7. Бизнес-правила",
+   "title": "Одноразовые криптостойкие коды и ссылки",
+   "text": "Коды подтверждения и ссылки одноразовые, криптостойкие (≥ 128 бит энтропии), хранятся в виде хеша",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "BR-05",
+   "kind": "BR",
+   "section": "7. Бизнес-правила",
+   "title": "Только HTTPS/TLS 1.2+",
+   "text": "Все взаимодействия — только по HTTPS/TLS 1.2+ (предпочтительно 1.3)",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "BR-06",
+   "kind": "BR",
+   "section": "7. Бизнес-правила",
+   "title": "Время жизни JWT и ротация refresh token",
+   "text": "Время жизни JWT ≤ 15 мин; refresh token ротируется при каждом использовании",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "BR-07",
+   "kind": "BR",
+   "section": "7. Бизнес-правила",
+   "title": "MFA и step-up для административных операций",
+   "text": "Административные операции требуют MFA и повторной аутентификации при критичных действиях (step-up)",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-25",
+    "G-09",
+    "R-04"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "BR-08",
+   "kind": "BR",
+   "section": "7. Бизнес-правила",
+   "title": "Soft-delete аккаунта и хранение PII",
+   "text": "Удаление аккаунта — soft-delete: аккаунт хранится 30 календарных дней, затем персональные данные анонимизируются; сроки хранения PII — по политике retention (NFR-V02).",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-19",
+    "G-06",
+    "G-14",
+    "R-07"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "BR-09",
+   "kind": "BR",
+   "section": "7. Бизнес-правила",
+   "title": "Один активный email и смена email",
+   "text": "Один пользователь — один активный email; смена email требует подтверждения обоих адресов; если старый адрес недоступен, смена выполняется через процедуру поддержки с идентификацией пользователя.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [
+    "C-01",
+    "A-01",
+    "G-18"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "BR-10",
+   "kind": "BR",
+   "section": "7. Бизнес-правила",
+   "title": "Секреты не возвращаются в API и UI",
+   "text": "Пароли и секреты никогда не возвращаются в API-ответах и не отображаются в UI",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "NFR-S02",
+   "kind": "NFR",
+   "section": "8.1. Безопасность (baseline: OWASP ASVS L2)",
+   "title": "Защита от OWASP Top 10",
+   "text": "Защита от OWASP Top 10: injection, broken auth, XSS, CSRF, SSRF, IDOR",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null,
+   "testability": {
+    "manual": true,
+    "automated": false,
+    "note": "Требуется экспертный чек-лист ASVS L2; сканеры покрывают частично."
+   }
+  },
+  {
+   "requirement_id": "NFR-S03",
+   "kind": "NFR",
+   "section": "8.1. Безопасность (baseline: OWASP ASVS L2)",
+   "title": "CSRF-защита",
+   "text": "CSRF-токены для cookie-сессий; SameSite-политика; проверка Origin/Referer",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-13"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "NFR-S04",
+   "kind": "NFR",
+   "section": "8.1. Безопасность (baseline: OWASP ASVS L2)",
+   "title": "CSP на страницах аутентификации",
+   "text": "CSP с запретом inline-скриптов на страницах аутентификации",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null,
+   "testability": {
+    "manual": true,
+    "automated": true,
+    "note": "Проверка заголовков CSP автоматизируется."
+   }
+  },
+  {
+   "requirement_id": "NFR-S05",
+   "kind": "NFR",
+   "section": "8.1. Безопасность (baseline: OWASP ASVS L2)",
+   "title": "Шифрование секретов и ротация ключей",
+   "text": "Шифрование секретов и ключей подписи в KMS/секрет-хранилище; ротация ключей ≤ 90 дней",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [
+    "C-08",
+    "A-33",
+    "R-12",
+    "Q-08"
+   ],
+   "excluded_reason": null,
+   "testability": {
+    "manual": true,
+    "automated": false,
+    "note": "Проверка конфигурации KMS и ротации — ручная/инфраструктурная."
+   }
+  },
+  {
+   "requirement_id": "NFR-S06",
+   "kind": "NFR",
+   "section": "8.1. Безопасность (baseline: OWASP ASVS L2)",
+   "title": "Шифрование PII at rest и маскирование в логах",
+   "text": "Хранение PII — шифрование at rest (AES-256) и маскирование в логах",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-32"
+   ],
+   "excluded_reason": "clarification_required",
+   "testability": {
+    "manual": true,
+    "automated": false,
+    "note": "Требуется выборка полей и проверка шифрования/маскирования."
+   }
+  },
+  {
+   "requirement_id": "NFR-S08",
+   "kind": "NFR",
+   "section": "8.1. Безопасность (baseline: OWASP ASVS L2)",
+   "title": "Защита от timing-атак и user enumeration",
+   "text": "Защита от timing-атак и user enumeration во всех ответах",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-09",
+    "R-01"
+   ],
+   "excluded_reason": "clarification_required",
+   "testability": {
+    "manual": true,
+    "automated": true,
+    "note": "Timing-проверки автоматизируются при заданном допуске (A-09)."
+   }
+  },
+  {
+   "requirement_id": "NFR-S09",
+   "kind": "NFR",
+   "section": "8.1. Безопасность (baseline: OWASP ASVS L2)",
+   "title": "Проверка подписи и claim'ов токенов",
+   "text": "Обязательная проверка подписи и claim'ов токенов (iss, aud, exp, nbf)",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "NFR-P01",
+   "kind": "NFR",
+   "section": "8.2. Производительность и масштабируемость",
+   "title": "Производительность API входа (p95/p99)",
+   "text": "p95 времени ответа API входа ≤ 300 мс, p99 ≤ 800 мс (без учёта внешнего IdP)",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [
+    "G-10",
+    "R-06"
+   ],
+   "excluded_reason": null,
+   "testability": {
+    "manual": false,
+    "automated": true,
+    "note": "Нагрузочный тест; профиль нагрузки не задан (G-10)."
+   }
+  },
+  {
+   "requirement_id": "NFR-P02",
+   "kind": "NFR",
+   "section": "8.2. Производительность и масштабируемость",
+   "title": "Производительность проверки токена",
+   "text": "Проверка токена ≤ 20 мс p95 (кэширование ключей/сессий)",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [
+    "R-06"
+   ],
+   "excluded_reason": null,
+   "testability": {
+    "manual": false,
+    "automated": true,
+    "note": "Замер проверки токена требует указания точки измерения."
+   }
+  },
+  {
+   "requirement_id": "NFR-P03",
+   "kind": "NFR",
+   "section": "8.2. Производительность и масштабируемость",
+   "title": "Пропускная способность кластера",
+   "text": "Пропускная способность ≥ 1000 запросов/с на кластер при горизонтальном масштабировании",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [
+    "G-10",
+    "R-06"
+   ],
+   "excluded_reason": null,
+   "testability": {
+    "manual": false,
+    "automated": true,
+    "note": "Нагрузочный тест на кластере; конфигурация кластера не задана (G-10)."
+   }
+  },
+  {
+   "requirement_id": "NFR-P04",
+   "kind": "NFR",
+   "section": "8.2. Производительность и масштабируемость",
+   "title": "Деградация при отказе IdP",
+   "text": "Деградация при отказе IdP: вход по паролю остаётся доступным для web-клиента и мобильных приложений; для API-клиентов с аутентификацией только через OIDC fallback не требуется.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [
+    "C-07",
+    "A-30",
+    "R-05",
+    "Q-07"
+   ],
+   "excluded_reason": null,
+   "testability": {
+    "manual": true,
+    "automated": null,
+    "note": "Требуется управляемый отказ IdP в тестовой среде."
+   }
+  },
+  {
+   "requirement_id": "NFR-A01",
+   "kind": "NFR",
+   "section": "8.3. Доступность и надёжность",
+   "title": "Доступность сервиса аутентификации",
+   "text": "Доступность сервиса аутентификации ≥ 99.9% в месяц",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-27",
+    "R-05"
+   ],
+   "excluded_reason": "clarification_required",
+   "testability": {
+    "manual": null,
+    "automated": null,
+    "note": "Требует SLO-отчётности за период; методика расчёта не задана (A-27)."
+   }
+  },
+  {
+   "requirement_id": "NFR-A02",
+   "kind": "NFR",
+   "section": "8.3. Доступность и надёжность",
+   "title": "RTO/RPO данных учётных записей",
+   "text": "RTO ≤ 1 ч, RPO ≤ 5 мин для данных учётных записей",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-28"
+   ],
+   "excluded_reason": "clarification_required",
+   "testability": {
+    "manual": true,
+    "automated": false,
+    "note": "Подтверждается DR-учениями; состав данных не определён (A-28)."
+   }
+  },
+  {
+   "requirement_id": "NFR-A03",
+   "kind": "NFR",
+   "section": "8.3. Доступность и надёжность",
+   "title": "Отказоустойчивость N+1",
+   "text": "Отказ одного узла не прерывает обслуживание (N+1)",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null,
+   "testability": {
+    "manual": true,
+    "automated": false,
+    "note": "Проверка отказом узла в стенде."
+   }
+  },
+  {
+   "requirement_id": "NFR-A04",
+   "kind": "NFR",
+   "section": "8.3. Доступность и надёжность",
+   "title": "Идемпотентность выдачи/обновления токенов",
+   "text": "Идемпотентность операций выдачи/обновления токенов",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [
+    "C-02",
+    "R-02",
+    "G-19"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "NFR-C01",
+   "kind": "NFR",
+   "section": "8.4. Совместимость, локализация, доступность",
+   "title": "Поддержка браузеров",
+   "text": "Поддержка браузеров: последние 2 версии Chrome, Safari, Firefox, Edge",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-29"
+   ],
+   "excluded_reason": "clarification_required",
+   "testability": {
+    "manual": true,
+    "automated": null,
+    "note": "Матрица браузеров не задана (A-29)."
+   }
+  },
+  {
+   "requirement_id": "NFR-C02",
+   "kind": "NFR",
+   "section": "8.4. Совместимость, локализация, доступность",
+   "title": "Локализация интерфейса и писем",
+   "text": "Локализация интерфейса и писем (RU/EN минимум), корректные форматы и таймзоны",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null,
+   "testability": {
+    "manual": true,
+    "automated": null,
+    "note": "Требуется лингвистическая проверка текстов писем."
+   }
+  },
+  {
+   "requirement_id": "NFR-C03",
+   "kind": "NFR",
+   "section": "8.4. Совместимость, локализация, доступность",
+   "title": "Доступность UI по WCAG 2.1 AA",
+   "text": "Доступность UI по WCAG 2.1 AA",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null,
+   "testability": {
+    "manual": true,
+    "automated": false,
+    "note": "Аудит WCAG 2.1 AA с ручной проверкой."
+   }
+  },
+  {
+   "requirement_id": "NFR-C04",
+   "kind": "NFR",
+   "section": "8.4. Совместимость, локализация, доступность",
+   "title": "Мобильные клиенты через OAuth 2.1/OIDC (PKCE)",
+   "text": "Мобильные клиенты — через стандартные OAuth 2.1/OIDC-потоки (PKCE), без хранения пароля на устройстве",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [
+    "C-07",
+    "Q-07"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "NFR-V02",
+   "kind": "NFR",
+   "section": "8.5. Приватность и комплаенс",
+   "title": "Сроки хранения логов и PII",
+   "text": "Сроки хранения: логи безопасности — ≥ 1 год, PII — по политике retention",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "G-14",
+    "R-07"
+   ],
+   "excluded_reason": "clarification_required",
+   "testability": {
+    "manual": null,
+    "automated": null,
+    "note": "Проверяется по политике retention, которая не предоставлена (G-14)."
+   }
+  },
+  {
+   "requirement_id": "NFR-V03",
+   "kind": "NFR",
+   "section": "8.5. Приватность и комплаенс",
+   "title": "DSAR: экспорт и удаление данных",
+   "text": "Право на экспорт и удаление данных (DSAR) в установленные сроки",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-31",
+    "G-06",
+    "R-07"
+   ],
+   "excluded_reason": "clarification_required",
+   "testability": {
+    "manual": true,
+    "automated": null,
+    "note": "Эндпоинты DSAR не описаны (G-06)."
+   }
+  },
+  {
+   "requirement_id": "UC-01",
+   "kind": "UC",
+   "section": "5. Сценарии использования (Use Cases)",
+   "title": "Регистрация по email",
+   "text": "Сценарий: Регистрация по email. Актор: Гость. Результат: Создан аккаунт в статусе «не подтверждён», отправлено письмо.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "UC-02",
+   "kind": "UC",
+   "section": "5. Сценарии использования (Use Cases)",
+   "title": "Подтверждение email",
+   "text": "Сценарий: Подтверждение email. Актор: Гость. Результат: Аккаунт активирован.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "UC-03",
+   "kind": "UC",
+   "section": "5. Сценарии использования (Use Cases)",
+   "title": "Вход по логину и паролю",
+   "text": "Сценарий: Вход по логину и паролю. Актор: Пользователь. Результат: Создана сессия, выдан токен.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "UC-04",
+   "kind": "UC",
+   "section": "5. Сценарии использования (Use Cases)",
+   "title": "Вход с MFA",
+   "text": "Сценарий: Вход с MFA. Актор: Пользователь. Результат: Сессия создана после второго фактора.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "UC-05",
+   "kind": "UC",
+   "section": "5. Сценарии использования (Use Cases)",
+   "title": "Вход через SSO",
+   "text": "Сценарий: Вход через SSO. Актор: Пользователь. Результат: Сессия создана через IdP.",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "R-11"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "UC-06",
+   "kind": "UC",
+   "section": "5. Сценарии использования (Use Cases)",
+   "title": "Восстановление пароля",
+   "text": "Сценарий: Восстановление пароля. Актор: Гость. Результат: Пароль изменён, все сессии отозваны.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "UC-07",
+   "kind": "UC",
+   "section": "5. Сценарии использования (Use Cases)",
+   "title": "Смена пароля",
+   "text": "Сценарий: Смена пароля. Актор: Пользователь. Результат: Пароль обновлён, прочие сессии отозваны.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [
+    "C-05",
+    "R-08",
+    "Q-05"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "UC-08",
+   "kind": "UC",
+   "section": "5. Сценарии использования (Use Cases)",
+   "title": "Управление MFA",
+   "text": "Сценарий: Управление MFA. Актор: Пользователь. Результат: Добавление/удаление факторов, recovery-коды.",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-06"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "UC-09",
+   "kind": "UC",
+   "section": "5. Сценарии использования (Use Cases)",
+   "title": "Просмотр и отзыв сессий",
+   "text": "Сценарий: Просмотр и отзыв сессий. Актор: Пользователь. Результат: Активные сессии видны и отзываемы.",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "G-03"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "UC-10",
+   "kind": "UC",
+   "section": "5. Сценарии использования (Use Cases)",
+   "title": "Блокировка пользователя",
+   "text": "Сценарий: Блокировка пользователя. Актор: Администратор. Результат: Доступ отозван, сессии завершены.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "UC-11",
+   "kind": "UC",
+   "section": "5. Сценарии использования (Use Cases)",
+   "title": "Назначение роли",
+   "text": "Сценарий: Назначение роли. Актор: Администратор. Результат: Права обновлены, событие в аудите.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [
+    "C-06",
+    "G-04",
+    "Q-06"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "UC-12",
+   "kind": "UC",
+   "section": "5. Сценарии использования (Use Cases)",
+   "title": "Проверка прав в API",
+   "text": "Сценарий: Проверка прав в API. Актор: Сервис. Результат: 200/403 по политике.",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-26"
+   ],
+   "excluded_reason": "clarification_required"
+  },
+  {
+   "requirement_id": "AC-01",
+   "kind": "AC",
+   "section": "13. Критерии приёмки (Given / When / Then)",
+   "title": "Успешный вход",
+   "text": "Given активный пользователь с подтверждённым email и корректным паролем, When он отправляет валидные учётные данные, Then возвращается 200 с access и refresh токенами, создаётся сессия, событие аудита записано.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "AC-02",
+   "kind": "AC",
+   "section": "13. Критерии приёмки (Given / When / Then)",
+   "title": "Неверный пароль",
+   "text": "Given существующий пользователь, When вводится неверный пароль, Then возвращается 401 с нейтральным сообщением, время ответа статистически не отличается от «несуществующего» пользователя, инкрементируется счётчик неудач.",
+   "priority": null,
+   "readiness": "needs_clarification",
+   "issue_refs": [
+    "A-09"
+   ],
+   "excluded_reason": "clarification_required",
+   "testability": {
+    "manual": null,
+    "automated": true,
+    "note": "Статистическое сравнение времени — автотест; допуск не задан (A-09)."
+   }
+  },
+  {
+   "requirement_id": "AC-03",
+   "kind": "AC",
+   "section": "13. Критерии приёмки (Given / When / Then)",
+   "title": "Блокировка после перебора",
+   "text": "Given 10 неудачных попыток за 15 минут, When выполняется следующая попытка, Then возвращается 423 (AUTH_ACCOUNT_LOCKED), вход недоступен до истечения блокировки, событие залогировано.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [
+    "A-08",
+    "G-13"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "AC-04",
+   "kind": "AC",
+   "section": "13. Критерии приёмки (Given / When / Then)",
+   "title": "MFA для администратора",
+   "text": "Given пользователь с ролью admin и настроенным TOTP, When он вводит корректный пароль, Then сессия НЕ создаётся до успешной проверки второго фактора.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "AC-05",
+   "kind": "AC",
+   "section": "13. Критерии приёмки (Given / When / Then)",
+   "title": "Ротация refresh token",
+   "text": "Given действующий refresh token, When он используется для обновления, Then выдаётся новая пара токенов, старый помечается использованным; повторное использование старого отзывает всё семейство и завершает сессии.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [
+    "C-02",
+    "G-02",
+    "R-02",
+    "G-19"
+   ],
+   "excluded_reason": null,
+   "testability": {
+    "manual": null,
+    "automated": true,
+    "note": "Требует модели семейства токенов (G-02)."
+   }
+  },
+  {
+   "requirement_id": "AC-06",
+   "kind": "AC",
+   "section": "13. Критерии приёмки (Given / When / Then)",
+   "title": "Сброс пароля",
+   "text": "Given запрос на сброс для существующего и несуществующего email, When запросы отправлены, Then ответы идентичны (202); для существующего отправлено письмо; после сброса все сессии отозваны.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "AC-07",
+   "kind": "AC",
+   "section": "13. Критерии приёмки (Given / When / Then)",
+   "title": "Разграничение доступа",
+   "text": "Given пользователь без роли admin, When он вызывает /v1/admin/users, Then возвращается 403, событие аудита фиксирует попытку доступа.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [
+    "G-15",
+    "Q-24"
+   ],
+   "excluded_reason": null
+  },
+  {
+   "requirement_id": "AC-08",
+   "kind": "AC",
+   "section": "13. Критерии приёмки (Given / When / Then)",
+   "title": "Отсутствие секретов в логах",
+   "text": "Given выполнение любых сценариев аутентификации, When проверяются логи, Then в них отсутствуют пароли, токены, MFA-коды и recovery-коды.",
+   "priority": null,
+   "readiness": "ready",
+   "issue_refs": [],
+   "excluded_reason": null
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "C-01",
+   "requirement_ids": [
+    "FR-41",
+    "BR-09"
+   ],
+   "summary": "Смена email: FR-41 требует подтверждения только нового адреса, BR-09 — подтверждения обоих адресов; каталог ошибок (§11, AUTH_EMAIL_CHANGE_PENDING «До подтверждения обоих адресов») и API §9 (только /v1/me/email/verify для нового адреса) не позволяют выбрать один вариант.",
+   "quote_a": "Пользователь ДОЛЖЕН иметь возможность изменить email с подтверждением нового адреса",
+   "quote_b": "Один пользователь — один активный email; смена email требует подтверждения обоих адресов; если старый адрес недоступен, смена выполняется через процедуру поддержки с идентификацией пользователя.",
+   "why_unresolvable": "Пути подтверждения взаимоисключающие: при требовании подтверждения обоих адресов нужен отдельный механизм/эндпоинт подтверждения старого адреса, которого нет в §9 и модели данных (VerificationToken не содержит признака адреса); при подтверждении только нового адреса BR-09 и примечание AUTH_EMAIL_CHANGE_PENDING невыполнимы. Требуется продуктовое решение, агент его не принимает.",
+   "questions": [
+    "Q-01"
+   ],
+   "resolution": {
+    "status": "resolved",
+    "decision": "BR-09 приоритетнее FR-41: смена email требует подтверждения обоих адресов; FR-41 — подтверждение нового адреса в рамках флоу BR-09; при недоступности старого адреса — процедура поддержки с идентификацией пользователя.",
+    "question_id": "Q-01",
+    "decided_by": "user",
+    "decided_at": "2026-12-15T01:00:00Z"
+   }
+  },
+  {
+   "id": "C-02",
+   "requirement_ids": [
+    "FR-21",
+    "AC-05",
+    "NFR-A04"
+   ],
+   "summary": "NFR-A04 требует идемпотентности операций выдачи/обновления токенов, тогда как FR-21 и AC-05 трактуют повторное использование refresh token как признак компрометации с отзывом всего семейства. Определение идемпотентности в §8.3 отсутствует.",
+   "quote_a": "Refresh token ДОЛЖЕН быть ротируемым (rotation) с обнаружением повторного использования и отзывом семейства токенов / AC-05: Given действующий refresh token, When он используется для обновления, Then выдаётся новая пара токенов, старый помечается использованным; повторное использование старого отзывает всё семейство и завершает сессии.",
+   "quote_b": "Идемпотентность операций выдачи/обновления токенов",
+   "why_unresolvable": "При идемпотентном повторе /v1/auth/refresh с тем же refresh token клиент должен получить тот же результат (200 + токены), а по FR-21/AC-05 повторное использование обязано приводить к отзыву семейства и завершению сессий (401/403). Требования дают противоположные ожидаемые результаты для одного запроса; без указания, что считается retry (сеть/дубликат запроса) и какой признак отличает retry от атаки, разрешить нельзя.",
+   "questions": [
+    "Q-02"
+   ],
+   "resolution": {
+    "status": "resolved",
+    "decision": "Идемпотентность NFR-A04 ограничена повтором /v1/auth/refresh с тем же Idempotency-Key в окне 5 минут (тот же результат). Повтор уже ротированного refresh token без ключа/с истёкшим окном — reuse: отзыв семейства (FR-21/AC-05). NFR-A04 не отменяет FR-21/AC-05.",
+    "question_id": "Q-02",
+    "decided_by": "user",
+    "decided_at": "2026-12-15T01:00:00Z"
+   }
+  },
+  {
+   "id": "C-03",
+   "requirement_ids": [
+    "FR-03"
+   ],
+   "summary": "FR-03 требует нейтрального ответа при регистрации на существующий email, но в §9 для POST /v1/auth/register в перечне ошибок указан 409, а в каталоге §11 кода для этого случая нет.",
+   "quote_a": "Система ДОЛЖНА отклонять регистрацию на уже существующий email без раскрытия факта существования аккаунта (нейтральный ответ)",
+   "quote_b": "§9 «Требования к API (эскиз)», строка таблицы: «POST», «/v1/auth/register», «Регистрация», успех «201», ошибки «400, 409, 429»",
+   "why_unresolvable": "HTTP 409 Conflict на регистрацию сам по себе раскрывает существование аккаунта (нарушение FR-03, NFR-S08), при этом API-контракт §9 фиксирует 409 как ожидаемую ошибку эндпоинта, а §11 не содержит соответствующего кода/сообщения. Один из двух артефактов должен быть изменён решением владельца продукта; агент не вправе выбирать.",
+   "questions": [
+    "Q-03"
+   ],
+   "resolution": {
+    "status": "resolved",
+    "decision": "/v1/auth/register возвращает один и тот же ответ 202 для нового и существующего email; 409 при регистрации не используется (409 — для AUTH_EMAIL_CHANGE_PENDING и AUTH_MFA_FACTOR_EXISTS); §9 требует правки (G-17).",
+    "question_id": "Q-03",
+    "decided_by": "user",
+    "decided_at": "2026-12-15T01:00:00Z"
+   }
+  },
+  {
+   "id": "C-04",
+   "requirement_ids": [
+    "FR-18"
+   ],
+   "summary": "Внутреннее противоречие FR-18: модальность RFC 2119 «СЛЕДУЕТ» (Should) не соответствует указанному приоритету «Could».",
+   "quote_a": "Система СЛЕДУЕТ поддерживать «запомнить устройство» для MFA",
+   "quote_b": "Таблица §6.2 (FR-18), колонка «Приоритет»: «Could»",
+   "why_unresolvable": "§1 задаёт RFC 2119: ДОЛЖЕН/СЛЕДУЕТ/МОЖЕТ, §6 — приоритеты Must/Should/Could. СЛЕДУЕТ = Should, а приоритет указан Could — уровень обязательности разный, от него зависят объём работ и критерии приёмки. Требуется решение владельца требований.",
+   "questions": [
+    "Q-04"
+   ],
+   "resolution": {
+    "status": "resolved",
+    "decision": "FR-18: приоритет Should; срок «запомненного устройства» по умолчанию 30 дней; отзывается пользователем.",
+    "question_id": "Q-04",
+    "decided_by": "user",
+    "decided_at": "2026-12-15T01:00:00Z"
+   }
+  },
+  {
+   "id": "C-05",
+   "requirement_ids": [
+    "FR-22",
+    "UC-07"
+   ],
+   "summary": "FR-22 не определяет, сохраняется ли текущая сессия при смене пароля, а UC-07 фиксирует отзыв «прочих» сессий; при сбросе пароля FR-32/UC-06 требуют отзыва всех сессий.",
+   "quote_a": "Система ДОЛЖНА поддерживать отзыв сессий: пользователем (все/конкретная), администратором, при смене/сбросе пароля",
+   "quote_b": "Пароль обновлён, прочие сессии отозваны",
+   "why_unresolvable": "Для смены пароля (FR-40/FR-22) не указано, должна ли текущая сессия оставаться активной; UC-07 предполагает сохранение текущей, FR-22 допускает отзыв всех. Ожидаемый результат теста FR-22/FR-40 не может быть определён однозначно.",
+   "questions": [
+    "Q-05"
+   ],
+   "resolution": {
+    "status": "resolved",
+    "decision": "Смена пароля: текущая сессия сохраняется, прочие отзываются. Сброс пароля: отзываются все сессии (FR-32).",
+    "question_id": "Q-05",
+    "decided_by": "user",
+    "decided_at": "2026-12-15T01:00:00Z"
+   }
+  },
+  {
+   "id": "C-06",
+   "requirement_ids": [
+    "FR-52",
+    "UC-11"
+   ],
+   "summary": "FR-52 требует, чтобы администратор назначал/снимал роли, а примечание каталога ошибок ADMIN_ROLE_ASSIGN_FORBIDDEN запрещает «изменение чужой роли», что противоречит самой операции назначения роли другому пользователю (UC-11).",
+   "quote_a": "Администратор ДОЛЖЕН назначать/снимать роли с обязательным аудитом и запретом самоповышения прав",
+   "quote_b": "§11 «Обработка ошибок и сообщения», строка каталога: «ADMIN_ROLE_ASSIGN_FORBIDDEN», «403», ««Недостаточно прав»», примечание «Самоповышение или изменение чужой роли»",
+   "why_unresolvable": "Буквальное прочтение примечания запрещает любую операцию над чужими ролями, т.е. делает FR-52 и эндпоинты §9 (POST/DELETE /v1/admin/users/{id}/roles) невыполнимыми; при прочтении «нельзя менять свою роль» примечание описывает другой случай. Неясно также, ограничен ли администратор выдачей ролей не выше собственной.",
+   "questions": [
+    "Q-06"
+   ],
+   "resolution": {
+    "status": "resolved",
+    "decision": "ADMIN_ROLE_ASSIGN_FORBIDDEN запрещает самоповышение прав и изменение ролей пользователей с ролью не ниже роли актора; назначение/снятие ролей ниже своего уровня разрешено.",
+    "question_id": "Q-06",
+    "decided_by": "user",
+    "decided_at": "2026-12-15T01:00:00Z"
+   }
+  },
+  {
+   "id": "C-07",
+   "requirement_ids": [
+    "NFR-P04",
+    "NFR-C04"
+   ],
+   "summary": "NFR-P04 требует сохранить вход по паролю для мобильных приложений при отказе IdP, а NFR-C04 требует для мобильных клиентов только OAuth 2.1/OIDC-потоки без хранения пароля на устройстве.",
+   "quote_a": "Деградация при отказе IdP: вход по паролю остаётся доступным для web-клиента и мобильных приложений; для API-клиентов с аутентификацией только через OIDC fallback не требуется.",
+   "quote_b": "Мобильные клиенты — через стандартные OAuth 2.1/OIDC-потоки (PKCE), без хранения пароля на устройстве",
+   "why_unresolvable": "Нужно определить, допустим ли ввод пароля внутри мобильного клиента (через встроенный браузер/веб-логин) или мобильный вход возможен только через IdP; от этого зависит и выполнимость fallback-сценария NFR-P04, и архитектура мобильного клиента. Это продуктово-архитектурное решение.",
+   "questions": [
+    "Q-07"
+   ],
+   "resolution": {
+    "status": "resolved",
+    "decision": "Мобильные клиенты используют OIDC+PKCE; при отказе IdP fallback — вход по паролю через системный браузер (web-flow), пароль на устройстве не хранится.",
+    "question_id": "Q-07",
+    "decided_by": "user",
+    "decided_at": "2026-12-15T01:00:00Z"
+   }
+  },
+  {
+   "id": "C-08",
+   "requirement_ids": [
+    "NFR-S05"
+   ],
+   "summary": "NFR-S05 задаёт измеримое требование к ротации ключей, но §2 выносит администрирование инфраструктуры и секретов за пределы охвата документа.",
+   "quote_a": "Шифрование секретов и ключей подписи в KMS/секрет-хранилище; ротация ключей ≤ 90 дней",
+   "quote_b": "§2 «Область охвата», «Вне охвата»: «администрирование инфраструктуры и секретов (описано в отдельном документе)»",
+   "why_unresolvable": "Не определено, кто отвечает за выполнение и проверку NFR-S05 (данный модуль или отдельный документ по инфраструктуре) и какие именно ключи (JWT-подписи, шифрование MFA-секретов, TLS) попадают в требование; без этого требование нельзя ни назначить на команду, ни проверить в рамках AUTH-001.",
+   "questions": [
+    "Q-08"
+   ],
+   "resolution": {
+    "status": "resolved",
+    "decision": "Модуль отвечает за ключи подписи JWT/сессий и их ротацию ≤ 90 дней в KMS; администрирование инфраструктурных секретов — вне охвата.",
+    "question_id": "Q-08",
+    "decided_by": "user",
+    "decided_at": "2026-12-15T01:00:00Z"
+   }
+  }
+ ],
+ "ambiguities": [
+  {
+   "id": "A-01",
+   "requirement_ids": [
+    "FR-02",
+    "BR-09"
+   ],
+   "summary": "FR-02 нормализует только домен («trim, lowercase домена»), но не задаёт правила сравнения local part, поэтому уникальность email (FR-02, BR-09) может трактоваться по-разному.",
+   "question": "Считать ли User@Example.com и user@example.com одним адресом; допускается ли регистр в local part и как он влияет на уникальность и на вход (FR-10)?"
+  },
+  {
+   "id": "A-02",
+   "requirement_ids": [
+    "FR-06"
+   ],
+   "summary": "FR-06 (Could) не описывает сценарий привязки OIDC-идентичности, если аккаунта нет или email не подтверждён.",
+   "question": "Что должно происходить при входе через OIDC-провайдера, если аккаунт с таким email не существует или не подтверждён: автосоздание, отказ или привязка без подтверждения?"
+  },
+  {
+   "id": "A-03",
+   "requirement_ids": [
+    "FR-07"
+   ],
+   "summary": "FR-07 не определяет, кто и где задаёт «заданный период» и как он соотносится с BR-08 (хранение 30 дней) и NFR-V02.",
+   "question": "Период удаления неподтверждённых аккаунтов (по умолчанию 7 дней) конфигурируемый или фиксированный, и как он сочетается с 30-дневным soft-delete из BR-08?"
+  },
+  {
+   "id": "A-04",
+   "requirement_ids": [
+    "FR-10",
+    "BR-02"
+   ],
+   "summary": "FR-10 требует «аутентифицировать по email/логину и паролю», BR-02 — «не ДОЛЖЕН совпадать с email/логином», но документ нигде не определяет, что такое логин и может ли он отличаться от email.",
+   "question": "Является ли «логин» синонимом email, или это отдельный идентификатор со своими правилами уникальности и смены?"
+  },
+  {
+   "id": "A-05",
+   "requirement_ids": [
+    "FR-11"
+   ],
+   "summary": "FR-11 ссылается на «параметры по OWASP» без указания профиля Argon2id и условий применения резервного bcrypt.",
+   "question": "Какой профиль Argon2id обязателен (memory/time/parallelism) и в каких случаях допускается резерв bcrypt cost ≥ 12?"
+  },
+  {
+   "id": "A-06",
+   "requirement_ids": [
+    "FR-13",
+    "UC-08"
+   ],
+   "summary": "FR-13 задаёт «recovery-коды (≥ 10 одноразовых)» без точного количества, формата, срока жизни и правил перевыпуска.",
+   "question": "Сколько recovery-кодов выдаётся (ровно 10 или больше), каков их срок жизни и что происходит после перевыпуска (старые инвалидируются)?"
+  },
+  {
+   "id": "A-07",
+   "requirement_ids": [
+    "FR-14"
+   ],
+   "summary": "FR-14 требует MFA для «административных ролей», но матрица ролей §4 содержит четыре роли (user, support, admin, auditor) и не указывает, какие из них административные.",
+   "question": "Какие роли считать административными для требования MFA: только admin или также support/auditor, и требуется ли MFA для всех входов или только для админ-интерфейса?"
+  },
+  {
+   "id": "A-08",
+   "requirement_ids": [
+    "FR-16",
+    "BR-03",
+    "AC-03"
+   ],
+   "summary": "FR-16 задаёт «прогрессивные задержки, CAPTCHA после 5 неудачных попыток за 15 минут и временная блокировка после 10», но не определены область счёта (аккаунт/IP/устройство), величина задержки и момент инкремента при MFA.",
+   "question": "К чему привязан счётчик неудачных попыток (аккаунт, IP, устройство) и какие конкретные значения имеет прогрессивная задержка между попытками?"
+  },
+  {
+   "id": "A-09",
+   "requirement_ids": [
+    "FR-17",
+    "NFR-S08",
+    "AC-02"
+   ],
+   "summary": "Требование «одинаковые по смыслу и времени ответы» и критерий «время ответа статистически не отличается» не содержат допуска и метода проверки.",
+   "question": "Какой допустимый разброс времени ответа считается нейтральным и каким статистическим методом он проверяется?"
+  },
+  {
+   "id": "A-10",
+   "requirement_ids": [
+    "FR-18"
+   ],
+   "summary": "FR-18 требует поддержать «запомнить устройство» для MFA «с явным сроком и возможностью отзыва», но величина срока не задана.",
+   "question": "Каков срок действия «запомненного устройства» для MFA и кто может его отзывать (пользователь, администратор)?",
+   "resolution": {
+    "status": "resolved",
+    "decision": "FR-18: приоритет Should; срок «запомненного устройства» по умолчанию 30 дней; отзывается пользователем.",
+    "question_id": "Q-04",
+    "decided_by": "user",
+    "decided_at": "2026-12-15T01:00:00Z"
+   }
+  },
+  {
+   "id": "A-11",
+   "requirement_ids": [
+    "FR-19",
+    "FR-16"
+   ],
+   "summary": "FR-19 требует «блокировать вход для заблокированных/деактивированных аккаунтов с нейтральным сообщением», но не указывает, какой код возвращается, тогда как FR-16/BR-03 для временной блокировки используют 423 AUTH_ACCOUNT_LOCKED.",
+   "question": "Какой HTTP-код и сообщение возвращаются при административной блокировке/деактивации (нейтральный 401 AUTH_INVALID_CREDENTIALS или 423), и не раскрывает ли 423 существование аккаунта?"
+  },
+  {
+   "id": "A-12",
+   "requirement_ids": [
+    "FR-23",
+    "FR-20"
+   ],
+   "summary": "FR-23 задаёт idle-timeout для «обычного» пользователя 7 дней, но не определяет, к чему применяется таймаут (сессия, refresh token, cookie) и как он взаимодействует с 30-дневным refresh token (FR-20) и absolute-timeout только для админ-интерфейса.",
+   "question": "Idle-timeout измеряется по последней активности пользователя или по времени жизни refresh token, и что происходит с сессией по достижении 7 дней простоя?"
+  },
+  {
+   "id": "A-13",
+   "requirement_ids": [
+    "FR-25",
+    "NFR-S03"
+   ],
+   "summary": "FR-25 перечисляет SameSite=Lax/Strict, не выбирая значение, и не указывает, к каким cookie применяется префикс __Host-.",
+   "question": "Какое значение SameSite обязательно (Lax или Strict) и для каких cookie (access, refresh, session) требуется префикс __Host-?"
+  },
+  {
+   "id": "A-14",
+   "requirement_ids": [
+    "FR-34"
+   ],
+   "summary": "FR-34 отсылает к «регламенту (recovery-коды или процедура поддержки с идентификацией)», которого в документе нет; критерии идентификации не определены.",
+   "question": "Какие способы идентификации пользователя при утрате MFA допустимы, кто их выполняет (роль support) и какие доказательства требуются?"
+  },
+  {
+   "id": "A-15",
+   "requirement_ids": [
+    "FR-42"
+   ],
+   "summary": "FR-42 допускает внешний сервис (Have I Been Pwned) или внутренний список, не определяя, передаётся ли пароль во внешний сервис и что делать при его недоступности.",
+   "question": "Допустима ли передача хеша/префикса пароля во внешний сервис проверки, и должен ли вход блокироваться при недоступности этого сервиса?"
+  },
+  {
+   "id": "A-16",
+   "requirement_ids": [
+    "FR-43"
+   ],
+   "summary": "FR-43 задаёт «последних N паролей (N ≥ 5)» без точного значения N и правил хранения истории.",
+   "question": "Какое точное значение N и как долго хранится история хешей паролей (включая связь с retention PII)?"
+  },
+  {
+   "id": "A-17",
+   "requirement_ids": [
+    "FR-50",
+    "FR-54"
+   ],
+   "summary": "FR-50 требует deny-by-default на каждом защищённом эндпоинте, но матрица ролей §4 «базовая» и не привязана к эндпоинтам §9; scopes сервисных учётных записей (FR-54) не определены.",
+   "question": "Какие права у каждой роли на каждый эндпоинт §9 и какой перечень scope предусмотрен для сервисных учётных записей?"
+  },
+  {
+   "id": "A-18",
+   "requirement_ids": [
+    "FR-52"
+   ],
+   "summary": "FR-52 требует назначать/снимать роли «с обязательным аудитом и запретом самоповышения прав», но сам запрет не определён: неясно, запрещено ли менять собственную роль, выдавать роли выше собственной или и то и другое.",
+   "question": "Что именно считается самоповышением прав и может ли администратор выдавать роль admin другому пользователю?",
+   "resolution": {
+    "status": "resolved",
+    "decision": "ADMIN_ROLE_ASSIGN_FORBIDDEN запрещает самоповышение прав и изменение ролей пользователей с ролью не ниже роли актора; назначение/снятие ролей ниже своего уровня разрешено.",
+    "question_id": "Q-06",
+    "decided_by": "user",
+    "decided_at": "2026-12-15T01:00:00Z"
+   }
+  },
+  {
+   "id": "A-19",
+   "requirement_ids": [
+    "FR-53",
+    "FR-19",
+    "BR-08"
+   ],
+   "summary": "FR-53 упоминает «блокировку/разблокировку и деактивацию аккаунтов», BR-08 — soft-delete, FR-19 — «заблокированных/деактивированных аккаунтов», но перечень статусов User.status и их различия не заданы.",
+   "question": "Какие статусы аккаунта существуют (active, blocked, deactivated, deleted?) и какие переходы между ними разрешены?"
+  },
+  {
+   "id": "A-20",
+   "requirement_ids": [
+    "FR-55"
+   ],
+   "summary": "FR-55 требует указывать причину изменения прав, но в §9 запрос POST /v1/admin/users/{id}/roles не содержит поля причины, а AuditEvent имеет только metadata.",
+   "question": "Откуда берётся причина изменения прав: обязательное поле запроса, свободный текст в metadata или справочник причин?"
+  },
+  {
+   "id": "A-21",
+   "requirement_ids": [
+    "FR-62"
+   ],
+   "summary": "FR-62 требует, чтобы журналы аудита были «защищены от изменения», но механизм не конкретизирован: возможны WORM-хранилище, hash-chain, отдельный append-only сервис.",
+   "question": "Какой механизм неизменяемости журналов аудита обязателен и кто его обеспечивает в рамках данного модуля?"
+  },
+  {
+   "id": "A-22",
+   "requirement_ids": [
+    "FR-64",
+    "FR-65"
+   ],
+   "summary": "Метрики и алерты перечислены без порогов, окон и адресатов; «всплеск неудачных входов» и «mass-отзыв сессий» не имеют числового определения.",
+   "question": "Какие пороги и окна используются для метрик и алертов, и кому/куда направляются алерты?"
+  },
+  {
+   "id": "A-23",
+   "requirement_ids": [
+    "BR-01"
+   ],
+   "summary": "BR-01 допускает Unicode и задаёт максимальную длину «не менее 64 символов», но не определяет нормализацию и способ подсчёта длины.",
+   "question": "Применяется ли нормализация Unicode (например, NFKC) и как считается длина пароля (символы, байты, графемы)?"
+  },
+  {
+   "id": "A-24",
+   "requirement_ids": [
+    "BR-02"
+   ],
+   "summary": "BR-02 ссылается на «топ-список слабых паролей» без источника, размера и способа обновления.",
+   "question": "Какой список слабых паролей используется (источник, размер) и как он обновляется?"
+  },
+  {
+   "id": "A-25",
+   "requirement_ids": [
+    "BR-07"
+   ],
+   "summary": "BR-07 требует step-up «при критичных действиях», но перечень критичных действий не задан; отдельного эндпоинта повторной аутентификации в §9 нет.",
+   "question": "Какие административные действия требуют повторной аутентификации и какой механизм (эндпоинт) для step-up предусмотрен?"
+  },
+  {
+   "id": "A-26",
+   "requirement_ids": [
+    "UC-12"
+   ],
+   "summary": "UC-12 описывает результат «200/403 по политике», но политика не указана, а эндпоинта проверки прав в §9 нет.",
+   "question": "Какая политика определяет 200/403 в UC-12 и через какой эндпоинт сервис проверяет права?"
+  },
+  {
+   "id": "A-27",
+   "requirement_ids": [
+    "NFR-A01"
+   ],
+   "summary": "Доступность «≥ 99.9% в месяц» не определяет окно расчёта и учёт недоступности внешних зависимостей (IdP, email-провайдер).",
+   "question": "Включается ли время недоступности внешнего IdP/email-провайдера в расчёт 99.9% и как считается окно (календарный месяц или скользящее)?"
+  },
+  {
+   "id": "A-28",
+   "requirement_ids": [
+    "NFR-A02"
+   ],
+   "summary": "RTO ≤ 1 ч и RPO ≤ 5 мин заданы «для данных учётных записей», но не определены состав данных и методика подтверждения.",
+   "question": "Какие данные покрываются RTO/RPO (учётные записи, сессии/tokens, аудит) и каким образом подтверждается выполнение (DR-учения)?"
+  },
+  {
+   "id": "A-29",
+   "requirement_ids": [
+    "NFR-C01"
+   ],
+   "summary": "NFR-C01 перечисляет «последние 2 версии Chrome, Safari, Firefox, Edge», но не определяет мобильные браузеры/ОС и способ фиксации версий.",
+   "question": "Распространяется ли NFR-C01 на мобильные браузеры и какие версии ОС считаются поддерживаемыми?"
+  },
+  {
+   "id": "A-30",
+   "requirement_ids": [
+    "NFR-P04"
+   ],
+   "summary": "NFR-P04 вводит «API-клиентов с аутентификацией только через OIDC» без определения, какие клиенты к ним относятся.",
+   "question": "Какие клиенты считаются OIDC-only и для каких из них fallback-вход по паролю не требуется?"
+  },
+  {
+   "id": "A-31",
+   "requirement_ids": [
+    "NFR-V03"
+   ],
+   "summary": "NFR-V03 требует «экспорт и удаление данных (DSAR) в установленные сроки», но сами сроки в документе не заданы.",
+   "question": "Какие сроки установлены для экспорта и удаления данных и каким нормативом они определяются?"
+  },
+  {
+   "id": "A-32",
+   "requirement_ids": [
+    "NFR-S06"
+   ],
+   "summary": "NFR-S06 требует шифрования и маскирования PII, но не определяет, какие поля считаются PII и по каким правилам маскируются.",
+   "question": "Какие поля относятся к PII (email, IP, user-agent, геолокация) и какое правило маскирования применяется в логах?"
+  },
+  {
+   "id": "A-33",
+   "requirement_ids": [
+    "NFR-S05"
+   ],
+   "summary": "NFR-S05 задаёт «ротация ключей ≤ 90 дней», но не уточняет, какие ключи подпадают под требование.",
+   "question": "Ротация каких ключей обязательна: JWT-подписи, шифрования MFA-секретов, TLS-сертификатов?",
+   "resolution": {
+    "status": "resolved",
+    "decision": "Модуль отвечает за ключи подписи JWT/сессий и их ротацию ≤ 90 дней в KMS; администрирование инфраструктурных секретов — вне охвата.",
+    "question_id": "Q-08",
+    "decided_by": "user",
+    "decided_at": "2026-12-15T01:00:00Z"
+   }
+  },
+  {
+   "id": "A-34",
+   "requirement_ids": [
+    "FR-05"
+   ],
+   "summary": "FR-05 ограничивает отправку «не более 3 в час на адрес», но область счёта (email, пользователь, IP) и поведение при исчерпании лимита не определены.",
+   "question": "Лимит 3 письма/час считается на email-адрес или на пользователя/IP, и какой ответ возвращается при превышении?"
+  },
+  {
+   "id": "A-35",
+   "requirement_ids": [
+    "FR-20"
+   ],
+   "summary": "FR-20 требует «выдавать access token (JWT, срок ≤ 15 мин) и refresh token (срок ≤ 30 дней)», но не определяет способ передачи токенов (тело ответа или cookie), хотя FR-25 и NFR-S03 задают требования к cookie-сессиям.",
+   "question": "Access и refresh токены передаются в теле ответа, в cookie или гибридно; какой вариант считать целевым для web и API-клиентов?"
+  }
+ ],
+ "completeness_gaps": [
+  {
+   "id": "G-01",
+   "requirement_ids": [
+    "FR-10",
+    "BR-02"
+   ],
+   "summary": "Модель данных §10 (User: «id, email (уникальный), password_hash, status, email_verified_at, created_at, updated_at, deleted_at») не содержит поля login/username, хотя FR-10 требует входа по «email/логину», а BR-02 — «не ДОЛЖЕН совпадать с email/логином»."
+  },
+  {
+   "id": "G-02",
+   "requirement_ids": [
+    "FR-21",
+    "AC-05"
+   ],
+   "summary": "Модель Session (§10) содержит refresh_token_hash, device_id, expires_at, revoked_at, но не содержит ни идентификатора семейства токенов, ни цепочки ротации, ни признака «использован», требуемых FR-21 и AC-05 («старый помечается использованным», «отзывает всё семейство»)."
+  },
+  {
+   "id": "G-03",
+   "requirement_ids": [
+    "FR-45",
+    "UC-09"
+   ],
+   "summary": "FR-45 требует показывать «список активных сессий (устройство, время, геолокация)», но модель Session (§10, «refresh_token_hash, device_id, ip, user_agent, created_at, last_seen_at, expires_at, revoked_at») не содержит полей геолокации."
+  },
+  {
+   "id": "G-04",
+   "requirement_ids": [
+    "FR-55",
+    "FR-52",
+    "UC-11"
+   ],
+   "summary": "FR-55 требует логировать причину изменения прав, но ни требование к API (§9), ни модель AuditEvent (§10) не задают источник и обязательность этой причины."
+  },
+  {
+   "id": "G-05",
+   "requirement_ids": [
+    "FR-01"
+   ],
+   "summary": "§2 «В охвате» указывает «восстановление пароля и подтверждение email/телефона», но в документе нет ни одного требования, эндпоинта или поля модели для подтверждения телефона."
+  },
+  {
+   "id": "G-06",
+   "requirement_ids": [
+    "BR-08",
+    "NFR-V03"
+   ],
+   "summary": "BR-08 (soft-delete) и NFR-V03 (DSAR) подразумевают удаление аккаунта и экспорт данных, но в §9 нет эндпоинтов удаления/экспорта и нет FR, описывающих эти операции."
+  },
+  {
+   "id": "G-07",
+   "requirement_ids": [
+    "FR-26"
+   ],
+   "summary": "FR-26 требует ограничить CORS списком доверенных origin, но список, источник его конфигурации и порядок изменения не определены."
+  },
+  {
+   "id": "G-08",
+   "requirement_ids": [
+    "FR-62"
+   ],
+   "summary": "FR-62 требует защитить журналы аудита от изменения, но механизм (WORM, hash-chain, отдельное хранилище) и ответственная сторона не заданы; при этом инфраструктура секретов вынесена вне охвата (§2)."
+  },
+  {
+   "id": "G-09",
+   "requirement_ids": [
+    "FR-34",
+    "BR-07"
+   ],
+   "summary": "Отсутствует описание регламента восстановления при утрате MFA (роли, доказательства, сроки) и процедуры step-up для критичных административных действий; есть только отсылки «по регламенту» и «step-up»."
+  },
+  {
+   "id": "G-10",
+   "requirement_ids": [
+    "NFR-P01",
+    "NFR-P03"
+   ],
+   "summary": "Количественные NFR производительности не содержат профиля нагрузки, размера кластера, состава операций и окружения измерения, поэтому требование «≥ 1000 запросов/с на кластер» не определено без указания конфигурации кластера."
+  },
+  {
+   "id": "G-11",
+   "requirement_ids": [
+    "FR-50",
+    "FR-54"
+   ],
+   "summary": "Матрица ролей §4 «базовая» и не привязана к эндпоинтам §9, хотя FR-50 требует RBAC «с проверкой прав на каждом защищённом эндпоинте (deny-by-default)»; роль support описана только как «Просмотр профилей, сброс MFA по регламенту, без доступа к секретам», а перечень scope сервисных учётных записей (FR-54) отсутствует."
+  },
+  {
+   "id": "G-12",
+   "requirement_ids": [
+    "FR-23",
+    "FR-25"
+   ],
+   "summary": "В нумерации FR есть необъяснённые пропуски: FR-08, FR-09, FR-28, FR-29, FR-35…FR-39, FR-46…FR-49, FR-56…FR-59; §17 документирует только «Срез тестируемости: исключены FR-24, NFR-S01, NFR-S10, NFR-V01, NFR-V04», судьба остальных номеров не описана. Пропуск FR-24 виден по соседним требованиям — FR-23 («Absolute-timeout применяется только к админ-интерфейсу») и FR-25 («Система ДОЛЖНА поддерживать безопасные cookie»)."
+  },
+  {
+   "id": "G-13",
+   "requirement_ids": [
+    "FR-16",
+    "BR-03",
+    "AC-03"
+   ],
+   "summary": "BR-03 задаёт «прогрессивная задержка и CAPTCHA; после 10 — временная блокировка на 15 минут», но величина задержки, параметры CAPTCHA и счётные окна не определены, а FR-16 и AC-03 вообще не называют длительность блокировки."
+  },
+  {
+   "id": "G-14",
+   "requirement_ids": [
+    "NFR-V02",
+    "BR-08"
+   ],
+   "summary": "NFR-V02 задаёт «PII — по политике retention», но самой политики и сроков в материалах нет; §15 подтверждает: «Требования к 152-ФЗ/GDPR уточняются юридической службой»."
+  },
+  {
+   "id": "G-15",
+   "requirement_ids": [
+    "FR-60",
+    "AC-07"
+   ],
+   "summary": "Перечень событий аудита в FR-60 («вход (успех/неудача), выход, сброс/смена пароля, изменения MFA, изменение ролей, блокировки, отзыв сессий») не включает отказы в доступе (403), при этом AC-07 требует фиксировать в аудите попытку доступа без прав."
+  },
+  {
+   "id": "G-16",
+   "requirement_ids": [
+    "FR-05"
+   ],
+   "summary": "Функция повторной отправки письма подтверждения упомянута только в каталоге ошибок (§11, AUTH_EMAIL_NOT_VERIFIED — «С возможностью повторной отправки»), но ни одно требование её не описывает (лимиты, эндпоинт, поведение)."
+  },
+  {
+   "id": "G-17",
+   "requirement_ids": [
+    "FR-03"
+   ],
+   "summary": "§9 «Требования к API» для POST /v1/auth/register указывает успех «201» и ошибки «400, 409, 429»; по решению Q-03 ответ должен быть одинаковым 202 для нового и существующего email, а 409 при регистрации не используется. §9 требует правки (успешный код и перечень ошибок)."
+  },
+  {
+   "id": "G-18",
+   "requirement_ids": [
+    "FR-41",
+    "BR-09"
+   ],
+   "summary": "По решению Q-01 смена email требует подтверждения обоих адресов, но §9 содержит только POST /v1/me/email/verify («Подтверждение нового email»), а модель VerificationToken (§10) не содержит признака адреса; отсутствуют эндпоинт/механизм подтверждения старого адреса и описание процедуры поддержки при недоступности старого адреса."
+  },
+  {
+   "id": "G-19",
+   "requirement_ids": [
+    "NFR-A04",
+    "FR-21",
+    "AC-05"
+   ],
+   "summary": "По решению Q-02 идемпотентность обеспечивается повтором POST /v1/auth/refresh с тем же Idempotency-Key в окне 5 минут, но §9 не описывает заголовок/параметр Idempotency-Key, длительность окна и ответ при повторе; модель Session (§10) по-прежнему не содержит идентификатора семейства токенов и признака использования (G-02)."
+  }
+ ],
+ "risks": [
+  {
+   "id": "R-01",
+   "requirement_ids": [
+    "FR-03",
+    "FR-17",
+    "NFR-S08"
+   ],
+   "category": "security",
+   "summary": "Разные ответы раскрывают существование аккаунта: 409 на регистрации (§9), 403 AUTH_EMAIL_NOT_VERIFIED, 423 AUTH_ACCOUNT_LOCKED — при требовании нейтральности в FR-03/FR-17/NFR-S08.",
+   "impact": "high",
+   "likelihood": "high"
+  },
+  {
+   "id": "R-02",
+   "requirement_ids": [
+    "FR-21",
+    "AC-05",
+    "NFR-A04"
+   ],
+   "category": "security",
+   "summary": "Обнаружение повторного использования refresh token не обеспечено моделью данных (G-02) и конфликтует с идемпотентностью (C-02): компрометация токена может остаться незамеченной.",
+   "impact": "high",
+   "likelihood": "high"
+  },
+  {
+   "id": "R-03",
+   "requirement_ids": [
+    "FR-34"
+   ],
+   "category": "security",
+   "summary": "Восстановление доступа при утрате MFA через поддержку без определённых критериев идентификации (G-09/A-14) создаёт вектор захвата аккаунта.",
+   "impact": "high",
+   "likelihood": "high"
+  },
+  {
+   "id": "R-04",
+   "requirement_ids": [
+    "FR-14",
+    "BR-07",
+    "FR-52"
+   ],
+   "category": "security",
+   "summary": "Неоднозначность «административных ролей» (A-07), отсутствие перечня критичных действий и step-up (A-25, G-09), спорный запрет ADMIN_ROLE_ASSIGN_FORBIDDEN (C-06) создают риск эскалации привилегий.",
+   "impact": "high",
+   "likelihood": "medium"
+  },
+  {
+   "id": "R-05",
+   "requirement_ids": [
+    "NFR-A01",
+    "NFR-P04"
+   ],
+   "category": "integration",
+   "summary": "Требование «Доступность сервиса аутентификации ≥ 99.9% в месяц» при зависимости от внешнего IdP и email-провайдера с SLA ≥ 99.5% (§15) делает SLO недостижимым либо спорным по методике расчёта (A-27).",
+   "impact": "high",
+   "likelihood": "high"
+  },
+  {
+   "id": "R-06",
+   "requirement_ids": [
+    "NFR-P01",
+    "NFR-P02",
+    "NFR-P03"
+   ],
+   "category": "performance",
+   "summary": "Требование «Пропускная способность ≥ 1000 запросов/с на кластер» и p95 ≤ 300 мс невозможно проверить без профиля нагрузки и размера кластера (G-10); внешние вызовы (HIBP, IdP) увеличивают риск невыполнения p95.",
+   "impact": "medium",
+   "likelihood": "medium"
+  },
+  {
+   "id": "R-07",
+   "requirement_ids": [
+    "BR-08",
+    "NFR-V02",
+    "NFR-V03"
+   ],
+   "category": "compliance",
+   "summary": "Требование «Право на экспорт и удаление данных (DSAR) в установленные сроки» не обеспечено ни сроками, ни эндпоинтами (G-06, G-14), при заявленных требованиях 152-ФЗ/GDPR (§15) это создаёт риск несоответствия.",
+   "impact": "high",
+   "likelihood": "high"
+  },
+  {
+   "id": "R-08",
+   "requirement_ids": [
+    "FR-22",
+    "UC-07"
+   ],
+   "category": "product",
+   "summary": "Неопределённость сохранения текущей сессии при смене пароля (C-05): UC-07 фиксирует «Пароль обновлён, прочие сессии отозваны», FR-22 не уточняет судьбу текущей сессии — расхождение ожиданий пользователей и поддержки, рост обращений.",
+   "impact": "medium",
+   "likelihood": "high"
+  },
+  {
+   "id": "R-09",
+   "requirement_ids": [
+    "BR-01",
+    "FR-11"
+   ],
+   "category": "security",
+   "summary": "Максимальная длина «не менее 64» с Unicode и неуточнёнными параметрами Argon2id (A-05, A-23) создаёт риск DoS на хеширование и риск недостаточной стойкости при неверной конфигурации.",
+   "impact": "medium",
+   "likelihood": "medium"
+  },
+  {
+   "id": "R-10",
+   "requirement_ids": [
+    "FR-05",
+    "FR-07"
+   ],
+   "category": "product",
+   "summary": "Ограничение «не более 3 в час на адрес» при отложенной активации 7 дней и отсутствии требования о resend (G-16, A-34) может заблокировать завершение регистрации и увеличить нагрузку на поддержку.",
+   "impact": "medium",
+   "likelihood": "medium"
+  },
+  {
+   "id": "R-11",
+   "requirement_ids": [
+    "FR-15",
+    "UC-05"
+   ],
+   "category": "integration",
+   "summary": "FR-15 требует «вход через SSO (OIDC: authorization code + PKCE; SAML 2.0)», но в §9 присутствуют только OIDC-эндпоинты SSO (/v1/auth/sso/authorize, /v1/auth/sso/callback), без SAML-специфичных артефактов — SAML-вход не реализуем по текущему API-контракту.",
+   "impact": "high",
+   "likelihood": "medium"
+  },
+  {
+   "id": "R-12",
+   "requirement_ids": [
+    "FR-62",
+    "NFR-S05"
+   ],
+   "category": "security",
+   "summary": "Неизменяемость и срок хранения аудита (FR-62) не обеспечены требованием к инфраструктуре, которая вынесена вне охвата (C-08, G-08) — риск изменения или утраты аудиторского следа.",
+   "impact": "medium",
+   "likelihood": "low"
+  },
+  {
+   "id": "R-13",
+   "requirement_ids": [
+    "FR-42"
+   ],
+   "category": "compliance",
+   "summary": "FR-42 допускает «Have I Been Pwned / внутренний список» без указания k-anonymity/хеширования — риск передачи учётных данных третьей стороне (A-15).",
+   "impact": "medium",
+   "likelihood": "medium"
+  }
+ ],
+ "open_questions": [
+  {
+   "id": "Q-01",
+   "issue_refs": [
+    "C-01"
+   ],
+   "question": "Смена email: требуется подтверждение только нового адреса (FR-41) или обоих адресов (BR-09, AUTH_EMAIL_CHANGE_PENDING)? Если обоих — какой эндпоинт/механизм подтверждает старый адрес?",
+   "status": "answered",
+   "answer": "Смена email требует подтверждения ОБОИХ адресов (BR-09 приоритетнее FR-41): подтверждаются старый и новый адреса. FR-41 реализуется как подтверждение нового адреса в рамках флоу BR-09. При недоступности старого адреса смена выполняется через процедуру поддержки с идентификацией пользователя."
+  },
+  {
+   "id": "Q-02",
+   "issue_refs": [
+    "C-02",
+    "G-02"
+   ],
+   "question": "Что означает «идемпотентность операций выдачи/обновления токенов» (NFR-A04): возврат того же результата при retry или только защита от дублирования записи? Как это совместить с отзывом семейства при повторном использовании refresh token (FR-21, AC-05)?",
+   "status": "answered",
+   "answer": "Идемпотентность NFR-A04 относится только к повтору POST /v1/auth/refresh с тем же Idempotency-Key в пределах окна 5 минут (возвращается тот же результат). Повтор уже ротированного refresh token без ключа или с истёкшим окном трактуется как reuse: семейство отзывается (FR-21/AC-05). NFR-A04 не отменяет FR-21/AC-05."
+  },
+  {
+   "id": "Q-03",
+   "issue_refs": [
+    "C-03",
+    "R-01"
+   ],
+   "question": "Как обеспечить нейтральный ответ при регистрации на существующий email (FR-03), если §9 фиксирует для /v1/auth/register ошибку 409, а §11 не содержит соответствующего кода?",
+   "status": "answered",
+   "answer": "POST /v1/auth/register возвращает один и тот же ответ 202 и для нового, и для существующего email; 409 при регистрации не используется (409 закреплён за AUTH_EMAIL_CHANGE_PENDING и AUTH_MFA_FACTOR_EXISTS). §9 требует правки (успешный код и перечень ошибок register) — зафиксировано как пробел G-17."
+  },
+  {
+   "id": "Q-04",
+   "issue_refs": [
+    "C-04",
+    "A-10"
+   ],
+   "question": "FR-18 «запомнить устройство» — это Should или Could? Каков срок действия «запомненного устройства»?",
+   "status": "answered",
+   "answer": "FR-18 — приоритет Should (СЛЕДУЕТ, не Could). Срок «запомненного устройства» по умолчанию 30 дней; отзыв доступен пользователю."
+  },
+  {
+   "id": "Q-05",
+   "issue_refs": [
+    "C-05"
+   ],
+   "question": "При смене пароля (FR-40/FR-22) текущая сессия сохраняется (как в UC-07) или отзываются все сессии (как при сбросе, FR-32)?",
+   "status": "answered",
+   "answer": "При смене пароля текущая сессия сохраняется, прочие сессии отзываются; при сбросе пароля отзываются все сессии (FR-32)."
+  },
+  {
+   "id": "Q-06",
+   "issue_refs": [
+    "C-06",
+    "A-18"
+   ],
+   "question": "Что именно запрещает ADMIN_ROLE_ASSIGN_FORBIDDEN: изменение собственной роли, изменение роли другого пользователя или выдачу роли выше собственной? Может ли администратор назначать роль admin другим?",
+   "status": "answered",
+   "answer": "ADMIN_ROLE_ASSIGN_FORBIDDEN запрещает самоповышение прав и изменение ролей пользователей с ролью не ниже роли актора; назначение и снятие ролей ниже своего уровня разрешены."
+  },
+  {
+   "id": "Q-07",
+   "issue_refs": [
+    "C-07",
+    "A-30"
+   ],
+   "question": "Допускается ли вход по паролю в мобильных приложениях (NFR-P04) при требовании только OIDC-потоков для мобильных клиентов (NFR-C04)? Какие клиенты считаются «OIDC-only API-клиентами»?",
+   "status": "answered",
+   "answer": "Мобильные клиенты используют OIDC+PKCE; при отказе IdP допускается fallback — вход по паролю через системный браузер (web-flow), пароль на устройстве не хранится."
+  },
+  {
+   "id": "Q-08",
+   "issue_refs": [
+    "C-08",
+    "A-33"
+   ],
+   "question": "Кто отвечает за ротацию ключей ≤ 90 дней (NFR-S05) при вынесенном вне охвата администрировании секретов, и какие ключи входят в требование?",
+   "status": "answered",
+   "answer": "Модуль отвечает за ключи подписи JWT/сессий и их ротацию ≤ 90 дней в KMS; администрирование инфраструктурных секретов — вне охвата."
+  },
+  {
+   "id": "Q-09",
+   "issue_refs": [
+    "A-08",
+    "G-13"
+   ],
+   "question": "К чему привязаны счётчики неудачных попыток (аккаунт/IP/устройство), каковы значения прогрессивной задержки, параметры CAPTCHA и длительность временной блокировки (FR-16, BR-03, AC-03)?",
+   "status": "open"
+  },
+  {
+   "id": "Q-10",
+   "issue_refs": [
+    "A-07"
+   ],
+   "question": "Какие роли считаются административными для обязательного MFA (FR-14): только admin или также support и auditor?",
+   "status": "open"
+  },
+  {
+   "id": "Q-11",
+   "issue_refs": [
+    "A-14",
+    "G-09",
+    "R-03"
+   ],
+   "question": "Каков регламент восстановления доступа при утрате MFA (FR-34): способы идентификации, роль support, требования к доказательствам и сроки?",
+   "status": "open"
+  },
+  {
+   "id": "Q-12",
+   "issue_refs": [
+    "A-11",
+    "A-19"
+   ],
+   "question": "Какой HTTP-код и сообщение возвращаются заблокированному/деактивированному аккаунту (FR-19) и какие статусы аккаунта существуют (FR-53, BR-08)?",
+   "status": "open"
+  },
+  {
+   "id": "Q-13",
+   "issue_refs": [
+    "A-12",
+    "A-35"
+   ],
+   "question": "К чему применяется idle-timeout 7 дней для обычных пользователей (FR-23) и в каком виде передаются access/refresh токены — cookie или тело ответа (FR-20, FR-25)?",
+   "status": "open"
+  },
+  {
+   "id": "Q-14",
+   "issue_refs": [
+    "A-04",
+    "G-01"
+   ],
+   "question": "Что такое «логин» в FR-10/BR-02: синоним email или отдельный идентификатор? Если отдельный — нужны правила уникальности, смены и поле в модели данных.",
+   "status": "open"
+  },
+  {
+   "id": "Q-15",
+   "issue_refs": [
+    "A-06",
+    "G-02"
+   ],
+   "question": "Сколько recovery-кодов выдаётся и каков их срок жизни (FR-13, UC-08)? Какие поля модели нужны для ротации refresh token и обнаружения повторного использования (FR-21, AC-05)?",
+   "status": "open"
+  },
+  {
+   "id": "Q-16",
+   "issue_refs": [
+    "G-06",
+    "G-14",
+    "A-31"
+   ],
+   "question": "Требуются ли в рамках AUTH-001 удаление аккаунта и экспорт данных (BR-08, NFR-V03)? Какие сроки хранения PII и сроки DSAR установлены политикой?",
+   "status": "open"
+  },
+  {
+   "id": "Q-17",
+   "issue_refs": [
+    "G-10",
+    "R-06"
+   ],
+   "question": "Каковы профиль нагрузки, размер кластера и окружение измерения для NFR-P01/NFR-P03, и учитывается ли внешний IdP в p95?",
+   "status": "open"
+  },
+  {
+   "id": "Q-18",
+   "issue_refs": [
+    "G-11",
+    "A-17"
+   ],
+   "question": "Где зафиксировано соответствие «роль → эндпоинт» для FR-50 и какой перечень scope и порядок ротации секретов предусмотрен для сервисных учётных записей (FR-54)?",
+   "status": "open"
+  },
+  {
+   "id": "Q-19",
+   "issue_refs": [
+    "G-12"
+   ],
+   "question": "Чем объясняются пропуски нумерации FR-08, FR-09, FR-28, FR-29, FR-35…FR-39, FR-46…FR-49, FR-56…FR-59: требования удалены, перенесены или потеряны при версионировании?",
+   "status": "open"
+  },
+  {
+   "id": "Q-20",
+   "issue_refs": [
+    "G-16",
+    "A-34"
+   ],
+   "question": "Предусмотрена ли повторная отправка письма подтверждения (упомянута только в AUTH_EMAIL_NOT_VERIFIED): через какой эндпоинт и с какими лимитами относительно FR-05?",
+   "status": "open"
+  },
+  {
+   "id": "Q-21",
+   "issue_refs": [
+    "A-01",
+    "A-23",
+    "A-24"
+   ],
+   "question": "Каковы правила сравнения local part email (регистр), нормализация Unicode и источник списка слабых паролей?",
+   "status": "open"
+  },
+  {
+   "id": "Q-22",
+   "issue_refs": [
+    "A-05",
+    "R-09"
+   ],
+   "question": "Какой профиль Argon2id обязателен и когда допустим bcrypt cost ≥ 12; как рассчитывается максимальная длина пароля?",
+   "status": "open"
+  },
+  {
+   "id": "Q-23",
+   "issue_refs": [
+    "A-09",
+    "R-01"
+   ],
+   "question": "Какой допустимый разброс времени ответа и метод статистической проверки применяются для требования нейтральности (FR-17, NFR-S08, AC-02)?",
+   "status": "open"
+  },
+  {
+   "id": "Q-24",
+   "issue_refs": [
+    "A-21",
+    "G-08",
+    "G-15"
+   ],
+   "question": "Какой механизм неизменяемости журналов аудита обязателен (FR-62) и должны ли отказы в доступе (403) логироваться как события аудита (FR-60 vs AC-07)?",
+   "status": "open"
+  },
+  {
+   "id": "Q-25",
+   "issue_refs": [
+    "A-27",
+    "A-28",
+    "R-05"
+   ],
+   "question": "Как рассчитывается доступность 99.9% (окно, учёт IdP) и какие данные покрываются RTO ≤ 1 ч / RPO ≤ 5 мин?",
+   "status": "open"
+  },
+  {
+   "id": "Q-26",
+   "issue_refs": [
+    "G-07",
+    "A-13"
+   ],
+   "question": "Где хранится список доверенных origin для CORS (FR-26) и какое значение SameSite обязательно для cookie (FR-25)?",
+   "status": "open"
+  }
+ ],
+ "decisions": [
+  {
+   "question_id": "Q-01",
+   "issue_refs": [
+    "C-01"
+   ],
+   "question": "Смена email: требуется подтверждение только нового адреса (FR-41) или обоих адресов (BR-09, AUTH_EMAIL_CHANGE_PENDING)? Если обоих — какой эндпоинт/механизм подтверждает старый адрес?",
+   "answer": "Смена email требует подтверждения ОБОИХ адресов (BR-09 приоритетнее FR-41): подтверждаются старый и новый адреса. FR-41 реализуется как подтверждение нового адреса в рамках флоу BR-09. При недоступности старого адреса смена выполняется через процедуру поддержки с идентификацией пользователя.",
+   "decided_by": "user",
+   "decided_at": "2026-12-15T01:00:00Z",
+   "applied_to": [
+    "FR-41",
+    "BR-09"
+   ]
+  },
+  {
+   "question_id": "Q-02",
+   "issue_refs": [
+    "C-02",
+    "G-02"
+   ],
+   "question": "Что означает «идемпотентность операций выдачи/обновления токенов» (NFR-A04): возврат того же результата при retry или только защита от дублирования записи? Как это совместить с отзывом семейства при повторном использовании refresh token (FR-21, AC-05)?",
+   "answer": "Идемпотентность NFR-A04 относится только к повтору POST /v1/auth/refresh с тем же Idempotency-Key в пределах окна 5 минут (возвращается тот же результат). Повтор уже ротированного refresh token без ключа или с истёкшим окном трактуется как reuse: семейство отзывается (FR-21/AC-05). NFR-A04 не отменяет FR-21/AC-05.",
+   "decided_by": "user",
+   "decided_at": "2026-12-15T01:00:00Z",
+   "applied_to": [
+    "FR-21",
+    "AC-05",
+    "NFR-A04"
+   ]
+  },
+  {
+   "question_id": "Q-03",
+   "issue_refs": [
+    "C-03",
+    "R-01"
+   ],
+   "question": "Как обеспечить нейтральный ответ при регистрации на существующий email (FR-03), если §9 фиксирует для /v1/auth/register ошибку 409, а §11 не содержит соответствующего кода?",
+   "answer": "POST /v1/auth/register возвращает один и тот же ответ 202 и для нового, и для существующего email; 409 при регистрации не используется (409 закреплён за AUTH_EMAIL_CHANGE_PENDING и AUTH_MFA_FACTOR_EXISTS). §9 требует правки (успешный код и перечень ошибок register) — зафиксировано как пробел G-17.",
+   "decided_by": "user",
+   "decided_at": "2026-12-15T01:00:00Z",
+   "applied_to": [
+    "FR-03"
+   ]
+  },
+  {
+   "question_id": "Q-04",
+   "issue_refs": [
+    "C-04",
+    "A-10"
+   ],
+   "question": "FR-18 «запомнить устройство» — это Should или Could? Каков срок действия «запомненного устройства»?",
+   "answer": "FR-18 — приоритет Should (СЛЕДУЕТ, не Could). Срок «запомненного устройства» по умолчанию 30 дней; отзыв доступен пользователю.",
+   "decided_by": "user",
+   "decided_at": "2026-12-15T01:00:00Z",
+   "applied_to": [
+    "FR-18"
+   ]
+  },
+  {
+   "question_id": "Q-05",
+   "issue_refs": [
+    "C-05"
+   ],
+   "question": "При смене пароля (FR-40/FR-22) текущая сессия сохраняется (как в UC-07) или отзываются все сессии (как при сбросе, FR-32)?",
+   "answer": "При смене пароля текущая сессия сохраняется, прочие сессии отзываются; при сбросе пароля отзываются все сессии (FR-32).",
+   "decided_by": "user",
+   "decided_at": "2026-12-15T01:00:00Z",
+   "applied_to": [
+    "FR-22",
+    "UC-07",
+    "FR-32"
+   ]
+  },
+  {
+   "question_id": "Q-06",
+   "issue_refs": [
+    "C-06",
+    "A-18"
+   ],
+   "question": "Что именно запрещает ADMIN_ROLE_ASSIGN_FORBIDDEN: изменение собственной роли, изменение роли другого пользователя или выдачу роли выше собственной? Может ли администратор назначать роль admin другим?",
+   "answer": "ADMIN_ROLE_ASSIGN_FORBIDDEN запрещает самоповышение прав и изменение ролей пользователей с ролью не ниже роли актора; назначение и снятие ролей ниже своего уровня разрешены.",
+   "decided_by": "user",
+   "decided_at": "2026-12-15T01:00:00Z",
+   "applied_to": [
+    "FR-52",
+    "UC-11"
+   ]
+  },
+  {
+   "question_id": "Q-07",
+   "issue_refs": [
+    "C-07",
+    "A-30"
+   ],
+   "question": "Допускается ли вход по паролю в мобильных приложениях (NFR-P04) при требовании только OIDC-потоков для мобильных клиентов (NFR-C04)? Какие клиенты считаются «OIDC-only API-клиентами»?",
+   "answer": "Мобильные клиенты используют OIDC+PKCE; при отказе IdP допускается fallback — вход по паролю через системный браузер (web-flow), пароль на устройстве не хранится.",
+   "decided_by": "user",
+   "decided_at": "2026-12-15T01:00:00Z",
+   "applied_to": [
+    "NFR-P04",
+    "NFR-C04"
+   ]
+  },
+  {
+   "question_id": "Q-08",
+   "issue_refs": [
+    "C-08",
+    "A-33"
+   ],
+   "question": "Кто отвечает за ротацию ключей ≤ 90 дней (NFR-S05) при вынесенном вне охвата администрировании секретов, и какие ключи входят в требование?",
+   "answer": "Модуль отвечает за ключи подписи JWT/сессий и их ротацию ≤ 90 дней в KMS; администрирование инфраструктурных секретов — вне охвата.",
+   "decided_by": "user",
+   "decided_at": "2026-12-15T01:00:00Z",
+   "applied_to": [
+    "NFR-S05"
+   ]
+  }
+ ]
+}

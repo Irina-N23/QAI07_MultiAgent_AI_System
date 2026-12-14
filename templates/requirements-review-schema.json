@@ -1,0 +1,687 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qai07.local/schemas/requirements-review-schema.json",
+  "title": "Requirements review artifact (artifacts/<run_id>/req-review.json)",
+  "description": "Результат ревью требований в директории запуска artifacts/<run_id>/. Гейт «Ревью требований» и Skills task-design/test-design используют поле readiness.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "source",
+    "summary",
+    "requirements",
+    "contradictions",
+    "ambiguities",
+    "completeness_gaps",
+    "risks",
+    "open_questions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "artifact_type": {
+      "const": "requirements-review"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "schema_note": {
+      "type": "string"
+    },
+    "review_round": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/reviewedRequirement"
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contradiction"
+      }
+    },
+    "ambiguities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ambiguity"
+      }
+    },
+    "completeness_gaps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/gap"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/risk"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    },
+    "requirement_changes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/requirementChange"
+      }
+    },
+    "testability_screening": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "requirement_id",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "requirement_id": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+$",
+      "description": "Идентификатор запуска агента; совпадает с именем директории artifacts/<run_id>/"
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "confluencePageId",
+        "title",
+        "url"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "confluencePageId": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "storageVersion": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "reviewedRequirementArtifact": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "total_requirements",
+        "ready",
+        "needs_clarification",
+        "blocked"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "total_requirements": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ready": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "needs_clarification": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blocked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "by_kind": {
+          "type": "object"
+        },
+        "contradictions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ambiguities": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completeness_gaps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "risks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "open_questions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "removed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "testability_excluded": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "reviewedRequirement": {
+      "type": "object",
+      "required": [
+        "requirement_id",
+        "kind",
+        "title",
+        "text",
+        "readiness",
+        "issue_refs",
+        "excluded_reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "FR",
+            "NFR",
+            "BR",
+            "UC",
+            "AC"
+          ]
+        },
+        "section": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "priority": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "readiness": {
+          "type": "string",
+          "enum": [
+            "ready",
+            "needs_clarification",
+            "blocked",
+            "removed"
+          ]
+        },
+        "issue_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(C|A|G|R|Q)-[0-9]+$"
+          }
+        },
+        "excluded_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null,
+            "contradiction",
+            "clarification_required",
+            "removed_by_user_decision",
+            "not_testable"
+          ]
+        },
+        "testability": {
+          "type": "object",
+          "description": "Срез тестируемости: пригодность для ручной и автоматизированной проверки",
+          "required": [
+            "manual",
+            "automated"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "manual": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "automated": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "contradiction": {
+      "type": "object",
+      "required": [
+        "id",
+        "requirement_ids",
+        "summary",
+        "quote_a",
+        "quote_b",
+        "why_unresolvable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^C-[0-9]+$"
+        },
+        "requirement_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote_a": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote_b": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why_unresolvable": {
+          "type": "string",
+          "minLength": 1
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resolution": {
+          "$ref": "#/$defs/resolution"
+        }
+      }
+    },
+    "ambiguity": {
+      "type": "object",
+      "required": [
+        "id",
+        "requirement_ids",
+        "summary",
+        "question"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^A-[0-9]+$"
+        },
+        "requirement_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolution": {
+          "$ref": "#/$defs/resolution"
+        }
+      }
+    },
+    "gap": {
+      "type": "object",
+      "required": [
+        "id",
+        "requirement_ids",
+        "summary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^G-[0-9]+$"
+        },
+        "requirement_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "required": [
+        "id",
+        "requirement_ids",
+        "category",
+        "summary",
+        "impact",
+        "likelihood"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^R-[0-9]+$"
+        },
+        "requirement_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "security",
+            "product",
+            "integration",
+            "compliance",
+            "performance",
+            "other"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "impact": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "likelihood": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "issue_refs",
+        "question",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^Q-[0-9]+$"
+        },
+        "issue_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^(C|A|G|R)-[0-9]+$"
+          }
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "answered",
+            "declined"
+          ]
+        },
+        "answer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "required": [
+        "status",
+        "decision"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "resolved",
+            "deferred"
+          ]
+        },
+        "decision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^Q-[0-9]+$"
+        },
+        "decided_by": {
+          "type": "string",
+          "enum": [
+            "user",
+            "agent"
+          ]
+        },
+        "decided_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "question_id",
+        "question",
+        "answer",
+        "decided_by"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "question_id": {
+          "type": "string",
+          "pattern": "^Q-[0-9]+$"
+        },
+        "issue_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decided_by": {
+          "type": "string",
+          "enum": [
+            "user",
+            "agent"
+          ]
+        },
+        "decided_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "applied_to": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "requirementChange": {
+      "type": "object",
+      "required": [
+        "change_id",
+        "requirement_id",
+        "change_type",
+        "current",
+        "proposed",
+        "rationale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "change_id": {
+          "type": "string",
+          "pattern": "^CH-[0-9]+$"
+        },
+        "requirement_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)+$"
+        },
+        "change_type": {
+          "type": "string",
+          "enum": [
+            "remove",
+            "wording",
+            "clarify",
+            "data_model",
+            "api_contract",
+            "error_catalog"
+          ]
+        },
+        "current": {
+          "type": "string"
+        },
+        "proposed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^Q-[0-9]+$"
+          }
+        }
+      }
+    }
+  }
+}

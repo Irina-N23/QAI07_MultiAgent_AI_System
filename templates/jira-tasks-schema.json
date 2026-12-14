@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qai07.local/schemas/jira-tasks-schema.json",
+  "title": "Jira tasks artifact (artifacts/<run_id>/jira-tasks.json)",
+  "description": "Спецификация задач для Jira в директории запуска artifacts/<run_id>/. Скилл task-design заполняет всё, кроме полей publication.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "source",
+    "summary",
+    "tasks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "artifact_type": {
+      "const": "jira-tasks"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "schema_note": {
+      "type": "string"
+    },
+    "target": {
+      "$ref": "#/$defs/target"
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/task"
+      }
+    },
+    "publication": {
+      "$ref": "#/$defs/publicationReport"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+$",
+      "description": "Идентификатор запуска агента; совпадает с именем директории artifacts/<run_id>/"
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "confluencePageId",
+        "title",
+        "url"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "confluencePageId": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "reviewedRequirementArtifact": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "project_key"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "project_key": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]+$"
+        },
+        "project_name": {
+          "type": "string"
+        },
+        "issue_types": {
+          "type": "object"
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "total_tasks",
+        "total_requirements_ready",
+        "covered_requirements",
+        "excluded_requirements"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "total_tasks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "total_requirements_ready": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "covered_requirements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded_requirements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "required": [
+        "task_id",
+        "title",
+        "description",
+        "acceptance_criteria",
+        "requirement_refs",
+        "type",
+        "priority"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "pattern": "^TASK-[0-9]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "feature",
+            "bug",
+            "tech_debt",
+            "spike"
+          ]
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "priority_reason": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "requirement_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)+$"
+          }
+        },
+        "source_quotes": {
+          "type": "object",
+          "description": "Дословные фрагменты требований по ключу requirement_id",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "depends_on_tasks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^TASK-[0-9]+$"
+          }
+        },
+        "depends_on_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "out_of_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "publication": {
+          "$ref": "#/$defs/publication"
+        }
+      }
+    },
+    "publication": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_published",
+            "created",
+            "duplicate",
+            "failed"
+          ]
+        },
+        "jira_issue_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "jira_issue_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "publicationReport": {
+      "type": "object",
+      "required": [
+        "status",
+        "confirmed_by_user",
+        "created"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "published",
+            "pending_user_confirmation",
+            "partial",
+            "failed"
+          ]
+        },
+        "confirmed_by_user": {
+          "type": "boolean"
+        },
+        "confirmed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target": {
+          "type": "object"
+        },
+        "created": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_check": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
