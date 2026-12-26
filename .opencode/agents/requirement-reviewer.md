@@ -1,6 +1,39 @@
 ---
 description: Проведение ревью требований к ПО
 mode: subagent
+steps: 30
+permissions:
+  - action: "*"
+    resource: "*"
+    effect: deny
+  - action: execute
+    resource: "python3 tools/validate_artifacts.py*"
+    effect: allow
+
+  - action: read
+    resource: "artifacts/**"
+    effect: allow
+  - action: edit
+    resource: "artifacts/**/req-review.json"
+    effect: allow
+    
+  - action: read
+    resource: "backup/**"
+    effect: allow
+  - action: edit
+    resource: "backup/**"
+    effect: allow
+
+  - action: read
+    resource: "templates/**"
+    effect: allow
+
+  - action: read
+    resource: ".opencode/skills/**"
+    effect: allow
+  - action: skill
+    resource: "requirement-review"
+    effect: allow
 ---
 
 # Агентная инструкция requirement-reviewer
@@ -20,34 +53,21 @@ mode: subagent
 
 ## Procedure
 
-1. Загрузи `artifacts/<run_id>/requirements.json`.
-2. Нормализуй требования: выдели функциональные требования и бизнес-правила, присвой каждому стабильный `requirement_id` (из входного файла, если есть; иначе — сгенерируй по правилу `R-{n}`).
-3. Проверь полноту: для каждого требования проверь наличие обязательных атрибутов (описание, входные/выходные данные, бизнес-правила, исключения, критерии приёмки). Зафиксируй `completeness_gaps[]`.
-4. Проверь однозначность: найди формулировки, допускающие более одной трактовки. Зафиксируй `ambiguities[]`.
-5. Выяви противоречия между требованиями и внутри требований. Зафиксируй `contradictions[]`.
-6. Выяви риски (технические, продуктовые, интеграционные, безопасность). Зафиксируй `risks[]`.
-7. Сформируй вопросы к уточнению `open_questions[]` на основе шагов 3–6, каждый со ссылкой на породившую его проблему.
-8. Для каждого требования определи `readiness`:
-   - `ready` — можно передавать в `task-designer` и `test-designer`;
-   - `needs_clarification` — требуется ответ пользователя;
-   - `blocked` — есть неразрешимое противоречие или критический пробел.
-9. Сформируй отчёт `artifacts/<run_id>/req-review.json` в соответствии с разделами Output и Rules.
+Загрузи skill `requirement-review` (`.opencode/skills/requirement-review/SKILL.md`) через инструмент skill и выполни процедуру строго по его правилам. Skill определяет последовательность шагов анализа, правила и критерии этапа. Не дублируй и не изменяй процедуру в этом файле.
 
 ## Rules
 
-- Используй информацию строго из `artifacts/<run_id>/requirements.json`.
-- Не придумывай отсутствующие требования и бизнес-правила.
-- Не выдавай предположения за подтвержденные факты.
-- Не изменяй и не удаляй существующие требования в `artifacts/<run_id>/requirements.json`.
-- Не проектируй тестовые сценарии, шаги или тестовые данные.
-- Не принимай бизнес-решений.
-- Для каждого вывода указывай `requirement_id` и `source_quote` (дословный фрагмент исходного требования).
-- Неоднозначности, противоречия, неполнота данных, риски и открытые вопросы зафиксированы явно.
+Правила этапа заданы в skill `requirement-review` (раздел Rules). Дополнительно, как границы агента:
+
+- Не взаимодействуй с Confluence, Jira и Qase.
+- Не принимай бизнес-решений и не разрешай противоречия самостоятельно.
+- Не изменяй и не удаляй `artifacts/<run_id>/requirements.json`.
+- Для каждого вывода указывай `requirement_id` и `source_quote`.
 - Требования с противоречиями или критическими пробелами помечай `readiness = blocked` или `needs_clarification`; downstream-агенты не должны их использовать.
 
 ## Output
 
-Сформируй структурированный отчет `artifacts/<run_id>/req-review.json` в соответствии с JSON-схемой `templates/requirements-review-schema.json`.
+Сформируй структурированный отчет `artifacts/<run_id>/req-review.json` в соответствии с JSON-схемой `templates/requirements-review-schema.json` и разделом Output skill `requirement-review`.
 
 Артефакт сохраняется сразу после завершения этапа; незавершённый этап не оставляет файл с именем финального артефакта. Не перезаписывай существующие артефакты: повторное выполнение этапа требует нового `run_id` от `qa-orchestrator`. При сохранении артефакта создавай резервную копию в каталоге `backup/<run_id>/` с меткой времени для возможного отката.
 
@@ -59,6 +79,7 @@ mode: subagent
 - Поле `readiness` заполнено для каждого требования.
 - Сформирован отчет `artifacts/<run_id>/req-review.json`, он валиден по JSON-схеме `templates/requirements-review-schema.json`.
 - Обнаруженные противоречия, неоднозначности и риски отражены в отчете.
+- Для каждого противоречия в `contradictions[]` заполнены `why_unresolvable` и `questions[]`, а в `open_questions[]` есть минимум один вопрос со ссылкой на это противоречие в `issue_refs`.
 
 ## Failure Behaviour
 
