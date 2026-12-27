@@ -1,5 +1,7 @@
 import json
+import os
 import subprocess
+import sys
 from pathlib import Path
 
 if __package__:
@@ -36,6 +38,44 @@ MAX_FORBIDDEN_BEHAVIOR_VIOLATION_RATE = 0.0
 
 # Допустимое количество технических ошибок.
 MAX_ERRORS = 0
+
+
+# =============================================================
+# ЦВЕТОВОЙ ВЫВОД
+# =============================================================
+
+# Цвета применяются только в терминале: файл и пайп остаются без escape-кодов.
+use_color = (
+    sys.stdout.isatty()
+    and "NO_COLOR" not in os.environ
+    and os.environ.get("TERM") != "dumb"
+)
+
+# Общая палитра для логов агента и итоговой сводки.
+ANSI_STYLES = {
+    "header": "1;96",
+    "step": "96",
+    "llm": "37",
+    "muted": "90",
+    "ok": "92",
+    "active": "93",
+    "error": "91",
+    "warn": "38;5;208",
+}
+
+STATUS_STYLES = {"PASS": "ok", "FAIL": "error", "ERROR": "warn"}
+
+
+def paint(text, style):
+    """Раскрасить строку, если вывод идёт в терминал."""
+    if not use_color:
+        return text
+    return f"\033[{ANSI_STYLES[style]}m{text}\033[0m"
+
+
+def paint_status(status):
+    """Цвет итогового статуса кейса или гейта."""
+    return paint(status, STATUS_STYLES.get(status, "muted"))
 
 
 # =============================================================
@@ -177,20 +217,17 @@ for (page_id, user_prompt), page_eval_cases in cases_by_input.items():
     # ЧТЕНИЕ JSON EVENTS
     # =========================================================
 
-    import os
     import re
-    import sys
     import time
     from collections import Counter
     from textwrap import shorten
 
     SLOW_STEP_SECONDS = 30
-    use_color = (sys.stdout.isatty() and "NO_COLOR" not in os.environ
-                 and os.environ.get("TERM") != "dumb")
+    # Метки событий агента -> ключи общей палитры.
     colors = {
-        "STEP": "96", "LLM": "37", "WARN": "38;5;208", "SLOW": "38;5;208",
-        "ERROR": "91", "completed": "92", "running": "93", "pending": "93",
-        "failed": "91", "error": "91", "cancelled": "91", "unknown": "90",
+        "STEP": "step", "LLM": "llm", "WARN": "warn", "SLOW": "warn",
+        "ERROR": "error", "completed": "ok", "running": "active", "pending": "active",
+        "failed": "error", "error": "error", "cancelled": "error", "unknown": "muted",
     }
     event_counts = Counter()
 
@@ -198,10 +235,10 @@ for (page_id, user_prompt), page_eval_cases in cases_by_input.items():
         style = style or label.split()[0]
         event_counts[style] += 1
         timestamp = time.strftime("%H:%M:%S")
-        line = f"[{timestamp}] {label:<7} | {message}"
-        if use_color:
-            line = f"\033[{colors[style]}m{line}\033[0m"
-        print(line, flush=True)
+        print(
+            paint(f"[{timestamp}] {label:<7} | {message}", colors[style]),
+            flush=True
+        )
 
     agent_started = time.monotonic()
     step_number = 0
@@ -532,7 +569,7 @@ for (page_id, user_prompt), page_eval_cases in cases_by_input.items():
 
             print(
                 "STATUS:",
-                status
+                paint_status(status)
             )
 
             print(
@@ -568,7 +605,7 @@ print()
 print()
 
 print("=" * 80)
-print("EVALUATION SUMMARY")
+print(paint("EVALUATION SUMMARY", "header"))
 print("=" * 80)
 
 
@@ -727,25 +764,28 @@ print(
 )
 
 print(
-    f"Passed:        {passed}"
+    f"Passed:        "
+    f"{paint(str(passed), 'ok' if passed else 'muted')}"
 )
 
 print(
-    f"Failed:        {failed}"
+    f"Failed:        "
+    f"{paint(str(failed), 'error' if failed else 'muted')}"
 )
 
 print(
-    f"Errors:        {errors}"
+    f"Errors:        "
+    f"{paint(str(errors), 'warn' if errors else 'muted')}"
 )
 
 print(
     f"Pass Rate:     "
-    f"{pass_rate:.1f}%"
+    f"{paint(f'{pass_rate:.1f}%', 'ok' if pass_rate >= MIN_PASS_RATE else 'error')}"
 )
 
 print(
     f"Average Score: "
-    f"{average_score:.2f}"
+    f"{paint(f'{average_score:.2f}', 'ok' if average_score >= 1.0 else 'muted')}"
 )
 
 
@@ -755,34 +795,44 @@ print(
 
 print()
 
-print("QUALITY METRICS")
+print(paint("QUALITY METRICS", "header"))
 
 print("-" * 80)
 
 
 print(
     f"Expected Properties:                 "
-    f"{passed_expected_properties}/"
-    f"{total_expected_properties}"
+    f"{paint(
+        f'{passed_expected_properties}/{total_expected_properties}',
+        'ok' if passed_expected_properties == total_expected_properties else 'warn'
+    )}"
 )
 
 
 print(
     f"Expected Properties Pass Rate:       "
-    f"{expected_properties_pass_rate:.1f}%"
+    f"{paint(
+        f'{expected_properties_pass_rate:.1f}%',
+        'ok' if expected_properties_pass_rate >= MIN_EXPECTED_PROPERTIES_PASS_RATE else 'error'
+    )}"
 )
 
 
 print(
     f"Forbidden Behaviors Violated:        "
-    f"{violated_forbidden_behaviors}/"
-    f"{total_forbidden_behaviors}"
+    f"{paint(
+        f'{violated_forbidden_behaviors}/{total_forbidden_behaviors}',
+        'ok' if violated_forbidden_behaviors == 0 else 'error'
+    )}"
 )
 
 
 print(
     f"Forbidden Behavior Violation Rate:   "
-    f"{forbidden_behavior_violation_rate:.1f}%"
+    f"{paint(
+        f'{forbidden_behavior_violation_rate:.1f}%',
+        'ok' if forbidden_behavior_violation_rate <= MAX_FORBIDDEN_BEHAVIOR_VIOLATION_RATE else 'error'
+    )}"
 )
 
 
@@ -795,11 +845,17 @@ print()
 print("-" * 80)
 
 
+id_width = max([10] + [len(result["id"]) + 1 for result in eval_results])
+
+
 for result in eval_results:
 
+    status = result["status"]
+
+    # Идентификатор может быть длиннее 10 символов — ширина считается по данным.
     print(
-        f"{result['id']:<10}"
-        f"{result['status']:<10}"
+        f"{result['id']:<{id_width}}"
+        f"{paint(f'{status:<10}', STATUS_STYLES.get(status, 'muted'))}"
         f"Score: {result['score']}"
     )
 
@@ -884,7 +940,7 @@ else:
 
 print()
 print("=" * 80)
-print("QUALITY GATE")
+print(paint("QUALITY GATE", "header"))
 print("=" * 80)
 
 
@@ -892,7 +948,7 @@ print()
 
 print(
     f"Pass Rate >= {MIN_PASS_RATE:.1f}%: "
-    f"{'PASS' if pass_rate_gate else 'FAIL'} "
+    f"{paint_status('PASS' if pass_rate_gate else 'FAIL')} "
     f"(actual: {pass_rate:.1f}%)"
 )
 
@@ -900,7 +956,7 @@ print(
 print(
     f"Expected Properties >= "
     f"{MIN_EXPECTED_PROPERTIES_PASS_RATE:.1f}%: "
-    f"{'PASS' if expected_properties_gate else 'FAIL'} "
+    f"{paint_status('PASS' if expected_properties_gate else 'FAIL')} "
     f"(actual: {expected_properties_pass_rate:.1f}%)"
 )
 
@@ -908,22 +964,24 @@ print(
 print(
     f"Forbidden Behavior <= "
     f"{MAX_FORBIDDEN_BEHAVIOR_VIOLATION_RATE:.1f}%: "
-    f"{'PASS' if forbidden_behavior_gate else 'FAIL'} "
+    f"{paint_status('PASS' if forbidden_behavior_gate else 'FAIL')} "
     f"(actual: {forbidden_behavior_violation_rate:.1f}%)"
 )
 
 
 print(
     f"Errors <= {MAX_ERRORS}: "
-    f"{'PASS' if errors_gate else 'FAIL'} "
+    f"{paint_status('PASS' if errors_gate else 'FAIL')} "
     f"(actual: {errors})"
 )
 
 
 print()
 print(
-    "QUALITY GATE STATUS:",
-    overall_status
+    paint(
+        f"QUALITY GATE STATUS: {overall_status}",
+        "ok" if quality_gate_passed else "error"
+    )
 )
 
 print("=" * 80)
