@@ -2,7 +2,10 @@ import json
 import subprocess
 from pathlib import Path
 
-from evaluator import evaluate_response
+if __package__:
+    from .evaluator import evaluate_response, get_user_prompt
+else:
+    from evaluator import evaluate_response, get_user_prompt
 
 
 # =============================================================
@@ -55,7 +58,7 @@ eval_results = []
 # ГРУППИРОВКА EVAL CASES ПО СТРАНИЦЕ CONFLUENCE
 # =============================================================
 
-cases_by_page = {}
+cases_by_input = {}
 
 
 for eval_case in eval_cases:
@@ -76,21 +79,26 @@ for eval_case in eval_cases:
     page_id = eval_input["page_id"]
 
 
-    if page_id not in cases_by_page:
+    # Общий ответ можно использовать только для одинаковых входных данных.
+    try:
+        user_prompt = get_user_prompt(eval_input)
+    except ValueError as error:
+        print(f"Eval Case {eval_case['id']}: {error}")
+        eval_results.append({
+            "id": eval_case["id"], "name": eval_case["name"],
+            "status": "ERROR", "score": 0.0, "error": str(error),
+            "expected_properties": [], "forbidden_behavior": [],
+        })
+        continue
 
-        cases_by_page[page_id] = []
-
-
-    cases_by_page[page_id].append(
-        eval_case
-    )
+    cases_by_input.setdefault((page_id, user_prompt), []).append(eval_case)
 
 
 # =============================================================
 # ЗАПУСК QA AGENT
 # =============================================================
 
-for page_id, page_eval_cases in cases_by_page.items():
+for (page_id, user_prompt), page_eval_cases in cases_by_input.items():
 
     print()
     print("=" * 80)
@@ -100,9 +108,12 @@ for page_id, page_eval_cases in cases_by_page.items():
     print()
     print("Источник требований: Confluence")
     print(f"pageId: {page_id}")
+    if user_prompt:
+        print("Пользовательский промпт: задан. Кейсы:",
+              ", ".join(case["id"] for case in page_eval_cases))
 
     print(
-        f"Количество Eval Cases для этой страницы: "
+        f"Количество Eval Cases для этого запуска: "
         f"{len(page_eval_cases)}"
     )
 
@@ -119,31 +130,41 @@ for page_id, page_eval_cases in cases_by_page.items():
     # агенту не передаются.
 
     prompt = (
-        f"Выполни полный флоу агента"
+        f"Выполни полный флоу агента "
         f"для требований из Confluence "
         f"со страницы pageId={page_id} "
     )
+    if user_prompt:
+        prompt += "\n\nПользовательский промпт:\n" + user_prompt
 
 
     # =========================================================
     # ЗАПУСК OPENCODE
     # =========================================================
 
+    command = ["opencode", "run", "--format", "json"]
+    if user_prompt:
+        command.extend(["--agent", "qa-orchestrator"])
+    else:
+        command.append(prompt)
+
     process = subprocess.Popen(
-        [
-            "opencode",
-            "run",
-            "--format",
-            "json",
-            prompt
-        ],
+        command,
         cwd=project_path,
-        stdin=subprocess.DEVNULL,
+        stdin=subprocess.PIPE if user_prompt else subprocess.DEVNULL,
         stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        stderr=subprocess.DEVNULL if user_prompt else subprocess.PIPE,
         text=True,
         bufsize=1
     )
+    if user_prompt:
+        # Передаём пользовательский ввод через stdin, не через аргументы процесса.
+        try:
+            with process.stdin as stream:
+                stream.write(prompt)
+        except BrokenPipeError:
+            # Если OpenCode уже завершился, ниже будет проверен код возврата.
+            pass
 
 
     text_parts = []
@@ -223,7 +244,9 @@ for page_id, page_eval_cases in cases_by_page.items():
                     text_parts.append(text)
                     if not text.strip():
                         continue
-                    if re.search(r"(?i)@|bearer\s|token|api[_ -]?key|password|парол|секрет", text):
+                    if user_prompt:
+                        preview = "[ответ на пользовательский промпт скрыт]"
+                    elif re.search(r"(?i)@|bearer\s|token|api[_ -]?key|password|парол|секрет", text):
                         preview = "[текст скрыт: возможны чувствительные данные]"
                     else:
                         clean = "".join(c if c.isprintable() else " " for c in text)
@@ -407,7 +430,10 @@ for page_id, page_eval_cases in cases_by_page.items():
     print("ОТВЕТ QA AGENT")
     print("=" * 80)
 
-    print(agent_response)
+    if user_prompt:
+        print("Получен ответ на пользовательский промпт. Передаю его Evaluator.")
+    else:
+        print(agent_response)
 
     print("=" * 80)
 
@@ -417,7 +443,7 @@ for page_id, page_eval_cases in cases_by_page.items():
     # =========================================================
 
     # Один фактический Agent Response
-    # проверяется всеми Eval Cases этой страницы.
+    # проверяется всеми Eval Cases с той же страницей и тем же промптом.
 
     for eval_case in page_eval_cases:
 
